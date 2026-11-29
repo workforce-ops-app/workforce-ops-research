@@ -360,7 +360,8 @@ def main(argv: list[str] | None = None) -> int:
     # 6. The JSON is the record; the Markdown is for reading.
     RESULTS.mkdir(parents=True, exist_ok=True)
     out = RESULTS / f"layer-time-{args.tag}"
-    out.with_suffix(".json").write_text(json.dumps(result, indent=2, sort_keys=True) + "\n", encoding="utf-8")
+    record = json.dumps(result, indent=2, sort_keys=True) + "\n"
+    out.with_suffix(".json").write_text(record, encoding="utf-8", newline="\n")
     out.with_suffix(".md").write_text(markdown(result), encoding="utf-8", newline="\n")
     print(markdown(result))
     return 0
