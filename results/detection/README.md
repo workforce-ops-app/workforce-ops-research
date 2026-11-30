@@ -4,7 +4,7 @@
 
 ## Files
 
-Each run writes two files named `<split>-<version>`:
+Each scoring run writes two files named `<split>-<version>`, and the layer timing two named `layer-time-<tag>`:
 
 | File | What it holds |
 |---|---|
@@ -28,4 +28,5 @@ The version is the detector's tag (`detector-v1`) or the first 12 characters of 
 |---|---|---|
 | `tuning-1ca970c4cf77` | backend commit `1ca970c` (#134), before any tuning | the starting point tuning is measured against; timed on a laptop with Docker running, so the times are only a first look |
 | `tuning-detector-v1` | `detector-v1` (backend commit `5444b03`, #200) | the final tuning run, from the tagged detector (backend #199) |
+| `layer-time-detector-v1` | `detector-v1` (backend commit `5444b03`) | the time the detection layer adds per request, with and without it on the same requests (research #8), written by [`scripts/time_detection_layer.py`](../../scripts/time_detection_layer.py) from the tuning split. Median 53.5 µs before the answer, 76.5 µs of work in all |
 | `test-detector-v1` | `detector-v1` (backend commit `5444b03`) | **the test split, scored once** (research #8): the RQ1 result the report uses. Only command injection is detected reliably; path traversal is "not shown" (both values above 90%, the recall interval's lower end 87.2%) |
