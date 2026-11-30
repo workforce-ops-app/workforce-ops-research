@@ -12,4 +12,4 @@
 
 \textbf{Out of scope.} Network-level flooding and the compiled code beneath the application (the Python interpreter, nginx, native libraries) are not audited.
 
-\textbf{Design choices.} \pending{for example password-only sign-in, and how it limits the authentication findings.}
+\textbf{Design choices.} Sign-in uses a password only. The team accepted this deviation from ASVS Level 2 in a recorded decision, with the controls that make up for it: long passwords, a blocklist, lockouts, password re-entry for sensitive actions, and session limits. Our authentication findings therefore say nothing about second factors, and a stolen password remains enough to sign in. The detector only records matches and never blocks a request, so a missed attack shows a limit of detection, not a way into the application; RQ1 measures detection only.
