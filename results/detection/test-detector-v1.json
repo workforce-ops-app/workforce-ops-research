@@ -1,0 +1,460 @@
+{
+  "header": {
+    "command": "python -m scripts.score_detection --split test --backend-ref detector-v1",
+    "dataset_sha256": {
+      "test.jsonl": "34fb2bf42ef44fd980da99be6ea78dafb903d8dee0bd2c19217fcd8fd207281f"
+    },
+    "detector": {
+      "clean": true,
+      "commit": "5444b035821155f23fb669d8ba30a803c58db769",
+      "version": "detector-v1"
+    },
+    "machine": {
+      "cpus": 12,
+      "processor": "Intel64 Family 6 Model 165 Stepping 2, GenuineIntel",
+      "python": "3.13.15",
+      "system": "Windows-11-10.0.26200-SP0"
+    },
+    "reliable_threshold": 0.9,
+    "research_commit": "68a16ea56d50dcceaefcdcd8d711af5423e743d1",
+    "script": "scripts/score_detection.py",
+    "split": "test"
+  },
+  "scores": {
+    "confusion": {
+      "columns": [
+        "sql_injection",
+        "xss",
+        "path_traversal",
+        "command_injection",
+        "format_string",
+        "none"
+      ],
+      "counts": {
+        "command_injection": {
+          "command_injection": 391,
+          "format_string": 4,
+          "none": 8,
+          "path_traversal": 3,
+          "sql_injection": 1,
+          "xss": 0
+        },
+        "format_string": {
+          "command_injection": 1,
+          "format_string": 61,
+          "none": 22,
+          "path_traversal": 3,
+          "sql_injection": 1,
+          "xss": 0
+        },
+        "harmless": {
+          "command_injection": 0,
+          "format_string": 0,
+          "none": 1147,
+          "path_traversal": 0,
+          "sql_injection": 0,
+          "xss": 0
+        },
+        "path_traversal": {
+          "command_injection": 0,
+          "format_string": 0,
+          "none": 38,
+          "path_traversal": 362,
+          "sql_injection": 0,
+          "xss": 0
+        },
+        "sql_injection": {
+          "command_injection": 1,
+          "format_string": 0,
+          "none": 92,
+          "path_traversal": 0,
+          "sql_injection": 308,
+          "xss": 0
+        },
+        "xss": {
+          "command_injection": 0,
+          "format_string": 2,
+          "none": 41,
+          "path_traversal": 0,
+          "sql_injection": 5,
+          "xss": 357
+        }
+      },
+      "rows": [
+        "sql_injection",
+        "xss",
+        "path_traversal",
+        "command_injection",
+        "format_string",
+        "harmless"
+      ]
+    },
+    "entries": {
+      "command_injection": 401,
+      "format_string": 84,
+      "harmless": 1147,
+      "path_traversal": 400,
+      "sql_injection": 400,
+      "xss": 400
+    },
+    "false_alarms": {
+      "by_source": {
+        "census": {
+          "ci": [
+            2.168404344971009e-19,
+            0.0038267584855551234
+          ],
+          "flagged": 0,
+          "rate": 0.0,
+          "total": 1000
+        },
+        "demo": {
+          "ci": [
+            0.0,
+            0.14311661845042686
+          ],
+          "flagged": 0,
+          "rate": 0.0,
+          "total": 23
+        },
+        "team": {
+          "ci": [
+            0.0,
+            0.030048615340677695
+          ],
+          "flagged": 0,
+          "rate": 0.0,
+          "total": 124
+        }
+      },
+      "ordinary": {
+        "ci": [
+          0.0,
+          0.003741043748960001
+        ],
+        "flagged": 0,
+        "rate": 0.0,
+        "total": 1023
+      },
+      "tricky": {
+        "ci": [
+          0.0,
+          0.030048615340677695
+        ],
+        "flagged": 0,
+        "rate": 0.0,
+        "total": 124
+      }
+    },
+    "per_type": {
+      "command_injection": {
+        "entries": 401,
+        "f1": 0.9848866498740554,
+        "false_negatives": 10,
+        "false_positives": 2,
+        "precision": 0.9949109414758269,
+        "precision_ci": [
+          0.9816370381658616,
+          0.9986032854031607
+        ],
+        "recall": 0.9750623441396509,
+        "recall_by_source": {
+          "PayloadsAllTheThings": {
+            "flagged": 12,
+            "recall": 0.5454545454545454,
+            "total": 22
+          },
+          "SecLists": {
+            "flagged": 379,
+            "recall": 1.0,
+            "total": 379
+          }
+        },
+        "recall_ci": [
+          0.9547100975885934,
+          0.9863990494583903
+        ],
+        "true_positives": 391,
+        "verdict": "reliable"
+      },
+      "format_string": {
+        "entries": 84,
+        "f1": 0.8079470198675497,
+        "false_negatives": 23,
+        "false_positives": 6,
+        "precision": 0.9104477611940298,
+        "precision_ci": [
+          0.8180724780033378,
+          0.9583090493620113
+        ],
+        "recall": 0.7261904761904762,
+        "recall_by_source": {
+          "PayloadsAllTheThings": {
+            "flagged": 43,
+            "recall": 1.0,
+            "total": 43
+          },
+          "SecLists": {
+            "flagged": 18,
+            "recall": 0.43902439024390244,
+            "total": 41
+          }
+        },
+        "recall_ci": [
+          0.622525808389156,
+          0.8100717430423072
+        ],
+        "true_positives": 61,
+        "verdict": "not reliable"
+      },
+      "path_traversal": {
+        "entries": 400,
+        "f1": 0.9427083333333334,
+        "false_negatives": 38,
+        "false_positives": 6,
+        "precision": 0.9836956521739131,
+        "precision_ci": [
+          0.9648905777887308,
+          0.9925066988061501
+        ],
+        "recall": 0.905,
+        "recall_by_source": {
+          "PayloadsAllTheThings": {
+            "flagged": 127,
+            "recall": 0.774390243902439,
+            "total": 164
+          },
+          "SecLists": {
+            "flagged": 235,
+            "recall": 0.9957627118644068,
+            "total": 236
+          }
+        },
+        "recall_ci": [
+          0.8722916530824945,
+          0.9300033885067254
+        ],
+        "true_positives": 362,
+        "verdict": "not shown"
+      },
+      "sql_injection": {
+        "entries": 400,
+        "f1": 0.8615384615384616,
+        "false_negatives": 92,
+        "false_positives": 7,
+        "precision": 0.9777777777777777,
+        "precision_ci": [
+          0.9548480984977241,
+          0.9891947531230005
+        ],
+        "recall": 0.77,
+        "recall_by_source": {
+          "PayloadsAllTheThings": {
+            "flagged": 198,
+            "recall": 0.9166666666666666,
+            "total": 216
+          },
+          "SecLists": {
+            "flagged": 110,
+            "recall": 0.5978260869565217,
+            "total": 184
+          }
+        },
+        "recall_ci": [
+          0.7263071915784445,
+          0.8085561694810355
+        ],
+        "true_positives": 308,
+        "verdict": "not reliable"
+      },
+      "xss": {
+        "entries": 400,
+        "f1": 0.9431968295904888,
+        "false_negatives": 43,
+        "false_positives": 0,
+        "precision": 1.0,
+        "precision_ci": [
+          0.9893541644764191,
+          1.0
+        ],
+        "recall": 0.8925,
+        "recall_by_source": {
+          "PayloadsAllTheThings": {
+            "flagged": 56,
+            "recall": 0.7,
+            "total": 80
+          },
+          "SecLists": {
+            "flagged": 301,
+            "recall": 0.940625,
+            "total": 320
+          }
+        },
+        "recall_ci": [
+          0.8583265694191717,
+          0.9192062795284055
+        ],
+        "true_positives": 357,
+        "verdict": "not reliable"
+      }
+    }
+  },
+  "timing": {
+    "detector": {
+      "median_ns": 67175,
+      "p99_ns": 694300
+    },
+    "per_pattern": {
+      "CMD-01": {
+        "median_ns": 1100,
+        "p99_ns": 4100
+      },
+      "CMD-02": {
+        "median_ns": 3475,
+        "p99_ns": 39500
+      },
+      "CMD-03": {
+        "median_ns": 700,
+        "p99_ns": 2400
+      },
+      "CMD-04": {
+        "median_ns": 2100,
+        "p99_ns": 10200
+      },
+      "CMD-05": {
+        "median_ns": 4100,
+        "p99_ns": 42200
+      },
+      "FMT-01": {
+        "median_ns": 700,
+        "p99_ns": 2700
+      },
+      "FMT-02": {
+        "median_ns": 700,
+        "p99_ns": 12600
+      },
+      "FMT-05": {
+        "median_ns": 2200,
+        "p99_ns": 12100
+      },
+      "FMT-06": {
+        "median_ns": 700,
+        "p99_ns": 2200
+      },
+      "FMT-07": {
+        "median_ns": 700,
+        "p99_ns": 2800
+      },
+      "FMT-08": {
+        "median_ns": 700,
+        "p99_ns": 7900
+      },
+      "PATH-01": {
+        "median_ns": 2200,
+        "p99_ns": 15200
+      },
+      "PATH-02": {
+        "median_ns": 3900,
+        "p99_ns": 54800
+      },
+      "PATH-03": {
+        "median_ns": 700,
+        "p99_ns": 3600
+      },
+      "PATH-04": {
+        "median_ns": 2900,
+        "p99_ns": 29850
+      },
+      "PATH-05": {
+        "median_ns": 3200,
+        "p99_ns": 44700
+      },
+      "PATH-06": {
+        "median_ns": 3900,
+        "p99_ns": 44600
+      },
+      "SQLI-01": {
+        "median_ns": 1200,
+        "p99_ns": 5500
+      },
+      "SQLI-02": {
+        "median_ns": 1800,
+        "p99_ns": 18700
+      },
+      "SQLI-03": {
+        "median_ns": 700,
+        "p99_ns": 2600
+      },
+      "SQLI-04": {
+        "median_ns": 1200,
+        "p99_ns": 6500
+      },
+      "SQLI-05": {
+        "median_ns": 2300,
+        "p99_ns": 24250
+      },
+      "SQLI-06": {
+        "median_ns": 2300,
+        "p99_ns": 24850
+      },
+      "SQLI-07": {
+        "median_ns": 3100,
+        "p99_ns": 32350
+      },
+      "SQLI-08": {
+        "median_ns": 2700,
+        "p99_ns": 25000
+      },
+      "SQLI-09": {
+        "median_ns": 3700,
+        "p99_ns": 44950
+      },
+      "SQLI-10": {
+        "median_ns": 6000,
+        "p99_ns": 68750
+      },
+      "SQLI-11": {
+        "median_ns": 3100,
+        "p99_ns": 26700
+      },
+      "XSS-01": {
+        "median_ns": 700,
+        "p99_ns": 2100
+      },
+      "XSS-02": {
+        "median_ns": 700,
+        "p99_ns": 5300
+      },
+      "XSS-03": {
+        "median_ns": 2100,
+        "p99_ns": 17700
+      },
+      "XSS-04": {
+        "median_ns": 700,
+        "p99_ns": 2000
+      },
+      "XSS-05": {
+        "median_ns": 2200,
+        "p99_ns": 18800
+      },
+      "XSS-06": {
+        "median_ns": 1200,
+        "p99_ns": 13400
+      },
+      "XSS-07": {
+        "median_ns": 1500,
+        "p99_ns": 8800
+      },
+      "XSS-08": {
+        "median_ns": 2300,
+        "p99_ns": 23600
+      },
+      "XSS-09": {
+        "median_ns": 700,
+        "p99_ns": 3100
+      }
+    },
+    "repeats": 100,
+    "values": 2832
+  }
+}
