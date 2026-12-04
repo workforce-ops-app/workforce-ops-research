@@ -9,15 +9,16 @@ Table~\ref{tab:rq1} presents the detection performance of \texttt{detector-v1} o
 \centering
 \caption{Test split, \texttt{detector-v1}: precision and recall with Wilson 95\% confidence intervals}
 \label{tab:rq1}
-\small
+\footnotesize
+\setlength{\tabcolsep}{3pt}
 \begin{tabular}{@{}lrccr@{}}
 \toprule
-Type & $n$ & Precision (\%) & Recall (\%) & $F_1$ \\
+Type & $n$ & Precision \% & Recall \% & $F_1$ \\
 \midrule
 SQL injection & 400 & 97.8 (95.5--98.9) & 77.0 (72.6--80.9) & 86.2 \\
-Cross-site scripting & 400 & 100.0 (98.9--100.0) & 89.2 (85.8--91.9) & 94.3 \\
-Path traversal & 400 & 98.4 (96.5--99.3) & 90.5 (87.2--93.0) & 94.3 \\
-Command injection & 401 & 99.5 (98.2--99.9) & 97.5 (95.5--98.6) & 98.5 \\
+XSS & 400 & 100.0 (98.9--100.0) & 89.2 (85.8--91.9) & 94.3 \\
+Path trav. & 400 & 98.4 (96.5--99.3) & 90.5 (87.2--93.0) & 94.3 \\
+Command inj. & 401 & 99.5 (98.2--99.9) & 97.5 (95.5--98.6) & 98.5 \\
 Format string & 84 & 91.0 (81.8--95.8) & 72.6 (62.3--81.0) & 80.8 \\
 \bottomrule
 \end{tabular}
@@ -29,7 +30,6 @@ Supplementary performance measurements yielded a median detector execution time 
 
 The final audits gave first qualitative evidence on audit traffic. The detector recorded SQL injection written in mixed case and double URL-encoded, but missed keywords split by inline comments (\texttt{UN/**/ION SEL/**/ECT}). Attack text in the sign-in body and in the path of an unknown route produced no events, both by design: credential routes are not inspected, so that a password can never enter the detection layer, and a path that matches no route has no path values. The sqlmap run against sign-in was therefore invisible to detection. Because the detector only records, none of these gaps opened a way into the application. \pending{Score detector-v1 on the field set built from the audit traffic (results/audit/), report sample counts and performance by attack category.}
 
-\pending{Adjust table formatting to fit within the IEEE column width.}
 
 \subsection{RQ2: Internal or external threats?}
 
@@ -41,15 +41,16 @@ The final audits gave first qualitative evidence on audit traffic. The detector 
 \centering
 \caption{Final audits: findings by the attacker profiles that can exploit them}
 \label{tab:rq2}
-\small
+\footnotesize
+\setlength{\tabcolsep}{4pt}
 \begin{tabular}{@{}lcccc@{}}
 \toprule
 Finding & Severity & P1 & P2 & P3 \\
 \midrule
-F1 Forged \texttt{X-Forwarded-For} accepted & medium & yes & yes & yes \\
-F2 No limit on open time-off requests & low & & yes & yes \\
+F1 Forged client address accepted & medium & yes & yes & yes \\
+F2 Unlimited open time-off requests & low & & yes & yes \\
 F3 Web server version disclosed & low & yes & yes & yes \\
-F4 Cross-origin isolation headers missing & low & yes & yes & yes \\
+F4 Isolation headers missing & low & yes & yes & yes \\
 \midrule
 Total (medium, low) & & 1, 2 & 1, 3 & 1, 3 \\
 \bottomrule
