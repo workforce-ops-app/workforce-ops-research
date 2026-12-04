@@ -1,0 +1,97 @@
+        ___
+       __H__
+ ___ ___[,]_____ ___ ___  {1.10.11#pip}
+|_ -| . [.]     | .'| . |
+|___|_  [']_|_|_|__,|  _|
+      |_|V...       |_|   https://sqlmap.org
+
+[!] legal disclaimer: Usage of sqlmap for attacking targets without prior mutual consent is illegal. It is the end user's responsibility to obey all applicable local, state and federal laws. Developers assume no liability and are not responsible for any misuse or damage caused by this program
+
+[*] starting @ 13:16:50 /2026-12-03/
+
+[13:16:50] [WARNING] using 'C:\Users\mtros\Programming\Workforce_Ops_App\workforce-ops-research\results\audit\20261203T201648Z-sqlmap' as the output directory
+custom injection marker ('*') found in POST body. Do you want to process it? [Y/n/q] Y
+JSON data found in POST body. Do you want to process it? [Y/n/q] Y
+[13:16:51] [INFO] testing connection to the target URL
+[13:16:56] [CRITICAL] not authorized, try to provide right HTTP authentication type and valid credentials (401). If this is intended, try to rerun by providing a valid value for option '--ignore-code'
+[13:16:56] [WARNING] HTTP error codes detected during run:
+401 (Unauthorized) - 1 times
+
+[*] ending @ 13:16:56 /2026-12-03/
+
+        ___
+       __H__
+ ___ ___[)]_____ ___ ___  {1.10.11#pip}
+|_ -| . [,]     | .'| . |
+|___|_  [']_|_|_|__,|  _|
+      |_|V...       |_|   https://sqlmap.org
+
+[!] legal disclaimer: Usage of sqlmap for attacking targets without prior mutual consent is illegal. It is the end user's responsibility to obey all applicable local, state and federal laws. Developers assume no liability and are not responsible for any misuse or damage caused by this program
+
+[*] starting @ 13:16:59 /2026-12-03/
+
+[13:16:59] [WARNING] using 'C:\Users\mtros\Programming\Workforce_Ops_App\workforce-ops-research\results\audit\20261203T201648Z-sqlmap' as the output directory
+custom injection marker ('*') found in POST body. Do you want to process it? [Y/n/q] Y
+JSON data found in POST body. Do you want to process it? [Y/n/q] Y
+[13:16:59] [INFO] testing connection to the target URL
+[13:17:04] [WARNING] the web server responded with an HTTP error code (400) which could interfere with the results of the tests
+[13:17:04] [INFO] checking if the target is protected by some kind of WAF/IPS
+[13:17:08] [INFO] testing if the target URL content is stable
+[13:17:11] [INFO] target URL content is stable
+[13:17:11] [INFO] testing if (custom) POST parameter 'JSON #1*' is dynamic
+[13:17:14] [WARNING] (custom) POST parameter 'JSON #1*' does not appear to be dynamic
+[13:17:17] [WARNING] heuristic (basic) test shows that (custom) POST parameter 'JSON #1*' might not be SQL injectable
+[13:17:20] [INFO] testing for SQL injection on (custom) POST parameter 'JSON #1*'
+[13:17:20] [INFO] testing 'AND boolean-based blind - WHERE or HAVING clause'
+[13:18:26] [INFO] testing 'AND boolean-based blind - WHERE or HAVING clause (subquery - comment)'
+[13:19:39] [INFO] testing 'AND boolean-based blind - WHERE or HAVING clause (comment)'
+[13:20:06] [INFO] testing 'AND boolean-based blind - WHERE or HAVING clause (MySQL comment)'
+[13:20:42] [INFO] testing 'AND boolean-based blind - WHERE or HAVING clause (Microsoft Access comment)'
+[13:21:19] [INFO] testing 'MySQL RLIKE boolean-based blind - WHERE, HAVING, ORDER BY or GROUP BY clause'
+[13:23:31] [INFO] testing 'MySQL AND boolean-based blind - WHERE, HAVING, ORDER BY or GROUP BY clause (MAKE_SET)'
+[13:24:37] [INFO] testing 'PostgreSQL AND boolean-based blind - WHERE or HAVING clause (CAST)'
+[13:26:50] [INFO] testing 'Oracle AND boolean-based blind - WHERE or HAVING clause (CTXSYS.DRITHSX.SN)'
+[13:29:03] [INFO] testing 'SQLite AND boolean-based blind - WHERE or HAVING clause (JSON)'
+[13:29:18] [INFO] (custom) POST parameter 'JSON #1*' appears to be 'SQLite AND boolean-based blind - WHERE or HAVING clause (JSON)' injectable 
+it looks like the back-end DBMS is 'SQLite'. Do you want to skip test payloads specific for other DBMSes? [Y/n] Y
+for the remaining tests, do you want to include all tests for 'SQLite' extending provided level (3) and risk (1) values? [Y/n] Y
+[13:29:18] [INFO] testing 'SQLite >= 3.9 AND error-based - WHERE, HAVING, ORDER BY or GROUP BY clause (JSON path)'
+[13:29:21] [INFO] testing 'Generic inline queries'
+[13:29:24] [INFO] testing 'SQLite inline queries'
+[13:29:27] [INFO] testing 'Generic UNION query (NULL) - 1 to 20 columns'
+[13:29:27] [INFO] automatically extending ranges for UNION query injection technique tests as there is at least one other (potential) technique found
+[13:30:33] [INFO] testing 'Generic UNION query (random number) - 1 to 20 columns'
+[13:31:39] [INFO] testing 'Generic UNION query (NULL) - 21 to 40 columns'
+[13:32:39] [INFO] testing 'Generic UNION query (random number) - 21 to 40 columns'
+[13:33:40] [INFO] testing 'Generic UNION query (NULL) - 41 to 60 columns'
+[13:34:40] [INFO] checking if the injection point on (custom) POST parameter 'JSON #1*' is a false positive
+[13:34:46] [WARNING] false positive or unexploitable injection point detected
+[13:34:46] [WARNING] (custom) POST parameter 'JSON #1*' does not seem to be injectable
+[13:34:46] [INFO] testing if (custom) POST parameter 'JSON #2*' is dynamic
+[13:34:49] [WARNING] (custom) POST parameter 'JSON #2*' does not appear to be dynamic
+[13:34:52] [WARNING] heuristic (basic) test shows that (custom) POST parameter 'JSON #2*' might not be SQL injectable
+[13:34:55] [INFO] testing for SQL injection on (custom) POST parameter 'JSON #2*'
+[13:34:55] [INFO] testing 'AND boolean-based blind - WHERE or HAVING clause'
+[13:36:01] [INFO] testing 'AND boolean-based blind - WHERE or HAVING clause (subquery - comment)'
+[13:36:37] [INFO] testing 'AND boolean-based blind - WHERE or HAVING clause (comment)'
+[13:37:05] [INFO] testing 'Boolean-based blind - Parameter replace (original value)'
+[13:37:08] [INFO] testing 'Boolean-based blind - Parameter replace (DUAL)'
+[13:37:11] [INFO] testing 'Boolean-based blind - Parameter replace (DUAL - original value)'
+[13:37:14] [INFO] testing 'Boolean-based blind - Parameter replace (CASE)'
+[13:37:17] [INFO] testing 'Boolean-based blind - Parameter replace (CASE - original value)'
+[13:37:20] [INFO] testing 'HAVING boolean-based blind - WHERE, GROUP BY clause'
+[13:38:26] [INFO] testing 'Generic inline queries'
+[13:38:29] [INFO] testing 'SQLite AND boolean-based blind - WHERE or HAVING clause (JSON)'
+[13:39:35] [INFO] testing 'SQLite >= 3.9 AND error-based - WHERE, HAVING, ORDER BY or GROUP BY clause (JSON path)'
+[13:40:41] [INFO] testing 'SQLite inline queries'
+it is recommended to perform only basic UNION tests if there is not at least one other (potential) technique found. Do you want to reduce the number of requests? [Y/n] Y
+[13:40:44] [INFO] testing 'Generic UNION query (NULL) - 1 to 10 columns'
+[13:42:57] [INFO] testing 'Generic UNION query (random number) - 1 to 10 columns'
+[13:45:10] [WARNING] (custom) POST parameter 'JSON #2*' does not seem to be injectable
+[13:45:10] [CRITICAL] all tested parameters do not appear to be injectable. Try to increase values for '--level'/'--risk' options if you wish to perform more tests. If you suspect that there is some kind of protection mechanism involved (e.g. WAF) maybe you could try to use option '--tamper' (e.g. '--tamper=space2comment') and/or switch '--random-agent'
+[13:45:10] [WARNING] HTTP error codes detected during run:
+400 (Bad Request) - 325 times, 422 (Unprocessable Content) - 235 times
+
+[*] ending @ 13:45:10 /2026-12-03/
+
+sqlmap finished; output in /c/Users/mtros/Programming/Workforce_Ops_App/workforce-ops-research/results/audit/20261203T201648Z-sqlmap

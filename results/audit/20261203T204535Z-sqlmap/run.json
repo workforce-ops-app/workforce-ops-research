@@ -1,0 +1,11 @@
+{
+  "tool": "sqlmap",
+  "version": "1.10.11#pip",
+  "target": "http://localhost:8080",
+  "sign_up_included": "",
+  "started": "2026-12-03T20:45:35Z",
+  "finished": "2026-12-03T23:12:47Z",
+  "note": "audit/run_sqlmap.sh ran to the end, but its own run.json was overwritten by a helper script by mistake and rewritten by hand from console.log (sign-in 20:45:37-22:42:47Z, redeem 22:42:49-23:12:47Z). Under --batch, sqlmap answered yes to extending level/risk for PostgreSQL-only payloads after a false PostgreSQL hit on the sign-in password.",
+  "backend_commit": "d22e23fab37f7fee48d4f285497c8f80ef9118ca",
+  "frontend_commit": "36e90f106d7b6723d02fe2899801c996e9a67e96"
+}

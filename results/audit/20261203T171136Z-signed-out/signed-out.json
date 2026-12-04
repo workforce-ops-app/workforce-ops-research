@@ -1,0 +1,581 @@
+{
+  "target": "http://localhost:8080",
+  "started": "2026-12-03T17:11:37+00:00",
+  "finished": "2026-12-03T17:14:27+00:00",
+  "rows": [
+    {
+      "method": "DELETE",
+      "path": "/api/role-assignments/{assignment_id}",
+      "status": 401,
+      "result": "refused",
+      "body_start": "{\"type\":\"about:blank\",\"title\":\"Unauthorized\",\"status\":401,\"detail\":\"Sign in first.\"}"
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/sessions",
+      "status": 401,
+      "result": "refused",
+      "body_start": "{\"type\":\"about:blank\",\"title\":\"Unauthorized\",\"status\":401,\"detail\":\"Sign in first.\"}"
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/sessions/current",
+      "status": 401,
+      "result": "refused",
+      "body_start": "{\"type\":\"about:blank\",\"title\":\"Unauthorized\",\"status\":401,\"detail\":\"Sign in first.\"}"
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/teams/{team_id}/members/{user_id}",
+      "status": 401,
+      "result": "refused",
+      "body_start": "{\"type\":\"about:blank\",\"title\":\"Unauthorized\",\"status\":401,\"detail\":\"Sign in first.\"}"
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/time-off-requests/{request_id}/offers/{shift_id}",
+      "status": 401,
+      "result": "refused",
+      "body_start": "{\"type\":\"about:blank\",\"title\":\"Unauthorized\",\"status\":401,\"detail\":\"Sign in first.\"}"
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/users/{user_id}/sessions",
+      "status": 401,
+      "result": "refused",
+      "body_start": "{\"type\":\"about:blank\",\"title\":\"Unauthorized\",\"status\":401,\"detail\":\"Sign in first.\"}"
+    },
+    {
+      "method": "GET",
+      "path": "/api/announcements",
+      "status": 401,
+      "result": "refused",
+      "body_start": "{\"type\":\"about:blank\",\"title\":\"Unauthorized\",\"status\":401,\"detail\":\"Sign in first.\"}"
+    },
+    {
+      "method": "GET",
+      "path": "/api/announcements/audiences",
+      "status": 401,
+      "result": "refused",
+      "body_start": "{\"type\":\"about:blank\",\"title\":\"Unauthorized\",\"status\":401,\"detail\":\"Sign in first.\"}"
+    },
+    {
+      "method": "GET",
+      "path": "/api/announcements/managed",
+      "status": 401,
+      "result": "refused",
+      "body_start": "{\"type\":\"about:blank\",\"title\":\"Unauthorized\",\"status\":401,\"detail\":\"Sign in first.\"}"
+    },
+    {
+      "method": "GET",
+      "path": "/api/announcements/{announcement_id}",
+      "status": 401,
+      "result": "refused",
+      "body_start": "{\"type\":\"about:blank\",\"title\":\"Unauthorized\",\"status\":401,\"detail\":\"Sign in first.\"}"
+    },
+    {
+      "method": "GET",
+      "path": "/api/announcements/{announcement_id}/reads",
+      "status": 401,
+      "result": "refused",
+      "body_start": "{\"type\":\"about:blank\",\"title\":\"Unauthorized\",\"status\":401,\"detail\":\"Sign in first.\"}"
+    },
+    {
+      "method": "GET",
+      "path": "/api/approval-requests",
+      "status": 401,
+      "result": "refused",
+      "body_start": "{\"type\":\"about:blank\",\"title\":\"Unauthorized\",\"status\":401,\"detail\":\"Sign in first.\"}"
+    },
+    {
+      "method": "GET",
+      "path": "/api/approval-requests/{request_id}",
+      "status": 401,
+      "result": "refused",
+      "body_start": "{\"type\":\"about:blank\",\"title\":\"Unauthorized\",\"status\":401,\"detail\":\"Sign in first.\"}"
+    },
+    {
+      "method": "GET",
+      "path": "/api/departments",
+      "status": 401,
+      "result": "refused",
+      "body_start": "{\"type\":\"about:blank\",\"title\":\"Unauthorized\",\"status\":401,\"detail\":\"Sign in first.\"}"
+    },
+    {
+      "method": "GET",
+      "path": "/api/departments/mine",
+      "status": 401,
+      "result": "refused",
+      "body_start": "{\"type\":\"about:blank\",\"title\":\"Unauthorized\",\"status\":401,\"detail\":\"Sign in first.\"}"
+    },
+    {
+      "method": "GET",
+      "path": "/api/departments/{department_id}/settings",
+      "status": 401,
+      "result": "refused",
+      "body_start": "{\"type\":\"about:blank\",\"title\":\"Unauthorized\",\"status\":401,\"detail\":\"Sign in first.\"}"
+    },
+    {
+      "method": "GET",
+      "path": "/api/health",
+      "status": 200,
+      "result": "public",
+      "body_start": "{\"status\":\"ok\"}"
+    },
+    {
+      "method": "GET",
+      "path": "/api/owners",
+      "status": 401,
+      "result": "refused",
+      "body_start": "{\"type\":\"about:blank\",\"title\":\"Unauthorized\",\"status\":401,\"detail\":\"Sign in first.\"}"
+    },
+    {
+      "method": "GET",
+      "path": "/api/permissions",
+      "status": 401,
+      "result": "refused",
+      "body_start": "{\"type\":\"about:blank\",\"title\":\"Unauthorized\",\"status\":401,\"detail\":\"Sign in first.\"}"
+    },
+    {
+      "method": "GET",
+      "path": "/api/reporting-lines",
+      "status": 401,
+      "result": "refused",
+      "body_start": "{\"type\":\"about:blank\",\"title\":\"Unauthorized\",\"status\":401,\"detail\":\"Sign in first.\"}"
+    },
+    {
+      "method": "GET",
+      "path": "/api/role-assignments",
+      "status": 401,
+      "result": "refused",
+      "body_start": "{\"type\":\"about:blank\",\"title\":\"Unauthorized\",\"status\":401,\"detail\":\"Sign in first.\"}"
+    },
+    {
+      "method": "GET",
+      "path": "/api/roles",
+      "status": 401,
+      "result": "refused",
+      "body_start": "{\"type\":\"about:blank\",\"title\":\"Unauthorized\",\"status\":401,\"detail\":\"Sign in first.\"}"
+    },
+    {
+      "method": "GET",
+      "path": "/api/roles/{role_id}",
+      "status": 401,
+      "result": "refused",
+      "body_start": "{\"type\":\"about:blank\",\"title\":\"Unauthorized\",\"status\":401,\"detail\":\"Sign in first.\"}"
+    },
+    {
+      "method": "GET",
+      "path": "/api/security-events",
+      "status": 401,
+      "result": "refused",
+      "body_start": "{\"type\":\"about:blank\",\"title\":\"Unauthorized\",\"status\":401,\"detail\":\"Sign in first.\"}"
+    },
+    {
+      "method": "GET",
+      "path": "/api/security-events/summary",
+      "status": 401,
+      "result": "refused",
+      "body_start": "{\"type\":\"about:blank\",\"title\":\"Unauthorized\",\"status\":401,\"detail\":\"Sign in first.\"}"
+    },
+    {
+      "method": "GET",
+      "path": "/api/sessions/current",
+      "status": 401,
+      "result": "refused",
+      "body_start": "{\"type\":\"about:blank\",\"title\":\"Unauthorized\",\"status\":401,\"detail\":\"Sign in first.\"}"
+    },
+    {
+      "method": "GET",
+      "path": "/api/shifts",
+      "status": 401,
+      "result": "refused",
+      "body_start": "{\"type\":\"about:blank\",\"title\":\"Unauthorized\",\"status\":401,\"detail\":\"Sign in first.\"}"
+    },
+    {
+      "method": "GET",
+      "path": "/api/shifts/{shift_id}",
+      "status": 401,
+      "result": "refused",
+      "body_start": "{\"type\":\"about:blank\",\"title\":\"Unauthorized\",\"status\":401,\"detail\":\"Sign in first.\"}"
+    },
+    {
+      "method": "GET",
+      "path": "/api/teams",
+      "status": 401,
+      "result": "refused",
+      "body_start": "{\"type\":\"about:blank\",\"title\":\"Unauthorized\",\"status\":401,\"detail\":\"Sign in first.\"}"
+    },
+    {
+      "method": "GET",
+      "path": "/api/time-off-requests",
+      "status": 401,
+      "result": "refused",
+      "body_start": "{\"type\":\"about:blank\",\"title\":\"Unauthorized\",\"status\":401,\"detail\":\"Sign in first.\"}"
+    },
+    {
+      "method": "GET",
+      "path": "/api/time-off-requests/offerable",
+      "status": 401,
+      "result": "refused",
+      "body_start": "{\"type\":\"about:blank\",\"title\":\"Unauthorized\",\"status\":401,\"detail\":\"Sign in first.\"}"
+    },
+    {
+      "method": "GET",
+      "path": "/api/time-off-requests/waiting",
+      "status": 401,
+      "result": "refused",
+      "body_start": "{\"type\":\"about:blank\",\"title\":\"Unauthorized\",\"status\":401,\"detail\":\"Sign in first.\"}"
+    },
+    {
+      "method": "GET",
+      "path": "/api/time-off-requests/{request_id}",
+      "status": 401,
+      "result": "refused",
+      "body_start": "{\"type\":\"about:blank\",\"title\":\"Unauthorized\",\"status\":401,\"detail\":\"Sign in first.\"}"
+    },
+    {
+      "method": "GET",
+      "path": "/api/users",
+      "status": 401,
+      "result": "refused",
+      "body_start": "{\"type\":\"about:blank\",\"title\":\"Unauthorized\",\"status\":401,\"detail\":\"Sign in first.\"}"
+    },
+    {
+      "method": "GET",
+      "path": "/api/users/{user_id}",
+      "status": 401,
+      "result": "refused",
+      "body_start": "{\"type\":\"about:blank\",\"title\":\"Unauthorized\",\"status\":401,\"detail\":\"Sign in first.\"}"
+    },
+    {
+      "method": "PATCH",
+      "path": "/api/announcements/{announcement_id}",
+      "status": 401,
+      "result": "refused",
+      "body_start": "{\"type\":\"about:blank\",\"title\":\"Unauthorized\",\"status\":401,\"detail\":\"Sign in first.\"}"
+    },
+    {
+      "method": "PATCH",
+      "path": "/api/departments/{department_id}",
+      "status": 401,
+      "result": "refused",
+      "body_start": "{\"type\":\"about:blank\",\"title\":\"Unauthorized\",\"status\":401,\"detail\":\"Sign in first.\"}"
+    },
+    {
+      "method": "PATCH",
+      "path": "/api/roles/{role_id}",
+      "status": 401,
+      "result": "refused",
+      "body_start": "{\"type\":\"about:blank\",\"title\":\"Unauthorized\",\"status\":401,\"detail\":\"Sign in first.\"}"
+    },
+    {
+      "method": "PATCH",
+      "path": "/api/shifts/{shift_id}",
+      "status": 401,
+      "result": "refused",
+      "body_start": "{\"type\":\"about:blank\",\"title\":\"Unauthorized\",\"status\":401,\"detail\":\"Sign in first.\"}"
+    },
+    {
+      "method": "PATCH",
+      "path": "/api/teams/{team_id}",
+      "status": 401,
+      "result": "refused",
+      "body_start": "{\"type\":\"about:blank\",\"title\":\"Unauthorized\",\"status\":401,\"detail\":\"Sign in first.\"}"
+    },
+    {
+      "method": "PATCH",
+      "path": "/api/users/{user_id}",
+      "status": 401,
+      "result": "refused",
+      "body_start": "{\"type\":\"about:blank\",\"title\":\"Unauthorized\",\"status\":401,\"detail\":\"Sign in first.\"}"
+    },
+    {
+      "method": "POST",
+      "path": "/api/announcements",
+      "status": 401,
+      "result": "refused",
+      "body_start": "{\"type\":\"about:blank\",\"title\":\"Unauthorized\",\"status\":401,\"detail\":\"Sign in first.\"}"
+    },
+    {
+      "method": "POST",
+      "path": "/api/announcements/{announcement_id}/archive",
+      "status": 401,
+      "result": "refused",
+      "body_start": "{\"type\":\"about:blank\",\"title\":\"Unauthorized\",\"status\":401,\"detail\":\"Sign in first.\"}"
+    },
+    {
+      "method": "POST",
+      "path": "/api/announcements/{announcement_id}/read",
+      "status": 401,
+      "result": "refused",
+      "body_start": "{\"type\":\"about:blank\",\"title\":\"Unauthorized\",\"status\":401,\"detail\":\"Sign in first.\"}"
+    },
+    {
+      "method": "POST",
+      "path": "/api/approval-requests/{request_id}/approve",
+      "status": 401,
+      "result": "refused",
+      "body_start": "{\"type\":\"about:blank\",\"title\":\"Unauthorized\",\"status\":401,\"detail\":\"Sign in first.\"}"
+    },
+    {
+      "method": "POST",
+      "path": "/api/approval-requests/{request_id}/cancel",
+      "status": 401,
+      "result": "refused",
+      "body_start": "{\"type\":\"about:blank\",\"title\":\"Unauthorized\",\"status\":401,\"detail\":\"Sign in first.\"}"
+    },
+    {
+      "method": "POST",
+      "path": "/api/approval-requests/{request_id}/deny",
+      "status": 401,
+      "result": "refused",
+      "body_start": "{\"type\":\"about:blank\",\"title\":\"Unauthorized\",\"status\":401,\"detail\":\"Sign in first.\"}"
+    },
+    {
+      "method": "POST",
+      "path": "/api/audit/verify",
+      "status": 401,
+      "result": "refused",
+      "body_start": "{\"type\":\"about:blank\",\"title\":\"Unauthorized\",\"status\":401,\"detail\":\"Sign in first.\"}"
+    },
+    {
+      "method": "POST",
+      "path": "/api/departments",
+      "status": 401,
+      "result": "refused",
+      "body_start": "{\"type\":\"about:blank\",\"title\":\"Unauthorized\",\"status\":401,\"detail\":\"Sign in first.\"}"
+    },
+    {
+      "method": "POST",
+      "path": "/api/departments/{department_id}/archive",
+      "status": 401,
+      "result": "refused",
+      "body_start": "{\"type\":\"about:blank\",\"title\":\"Unauthorized\",\"status\":401,\"detail\":\"Sign in first.\"}"
+    },
+    {
+      "method": "POST",
+      "path": "/api/owners",
+      "status": 401,
+      "result": "refused",
+      "body_start": "{\"type\":\"about:blank\",\"title\":\"Unauthorized\",\"status\":401,\"detail\":\"Sign in first.\"}"
+    },
+    {
+      "method": "POST",
+      "path": "/api/owners/{user_id}/remove",
+      "status": 401,
+      "result": "refused",
+      "body_start": "{\"type\":\"about:blank\",\"title\":\"Unauthorized\",\"status\":401,\"detail\":\"Sign in first.\"}"
+    },
+    {
+      "method": "POST",
+      "path": "/api/password-links/redeem",
+      "status": 422,
+      "result": "public",
+      "body_start": "{\"type\":\"about:blank\",\"title\":\"Unprocessable Content\",\"status\":422,\"errors\":[{\"location\":\"body.token\",\"message\":\"Field required\"},{\"location\":\"body.new_password\",\"message\":\"Field required\"}]}"
+    },
+    {
+      "method": "POST",
+      "path": "/api/reporting-lines",
+      "status": 401,
+      "result": "refused",
+      "body_start": "{\"type\":\"about:blank\",\"title\":\"Unauthorized\",\"status\":401,\"detail\":\"Sign in first.\"}"
+    },
+    {
+      "method": "POST",
+      "path": "/api/reporting-lines/{line_id}/end",
+      "status": 401,
+      "result": "refused",
+      "body_start": "{\"type\":\"about:blank\",\"title\":\"Unauthorized\",\"status\":401,\"detail\":\"Sign in first.\"}"
+    },
+    {
+      "method": "POST",
+      "path": "/api/role-assignments",
+      "status": 401,
+      "result": "refused",
+      "body_start": "{\"type\":\"about:blank\",\"title\":\"Unauthorized\",\"status\":401,\"detail\":\"Sign in first.\"}"
+    },
+    {
+      "method": "POST",
+      "path": "/api/roles",
+      "status": 401,
+      "result": "refused",
+      "body_start": "{\"type\":\"about:blank\",\"title\":\"Unauthorized\",\"status\":401,\"detail\":\"Sign in first.\"}"
+    },
+    {
+      "method": "POST",
+      "path": "/api/roles/{role_id}/archive",
+      "status": 401,
+      "result": "refused",
+      "body_start": "{\"type\":\"about:blank\",\"title\":\"Unauthorized\",\"status\":401,\"detail\":\"Sign in first.\"}"
+    },
+    {
+      "method": "POST",
+      "path": "/api/sessions",
+      "status": 422,
+      "result": "public",
+      "body_start": "{\"type\":\"about:blank\",\"title\":\"Unprocessable Content\",\"status\":422,\"errors\":[{\"location\":\"body.email\",\"message\":\"Field required\"},{\"location\":\"body.password\",\"message\":\"Field required\"}]}"
+    },
+    {
+      "method": "POST",
+      "path": "/api/sessions/current/reauth",
+      "status": 401,
+      "result": "refused",
+      "body_start": "{\"type\":\"about:blank\",\"title\":\"Unauthorized\",\"status\":401,\"detail\":\"Sign in first.\"}"
+    },
+    {
+      "method": "POST",
+      "path": "/api/shifts",
+      "status": 401,
+      "result": "refused",
+      "body_start": "{\"type\":\"about:blank\",\"title\":\"Unauthorized\",\"status\":401,\"detail\":\"Sign in first.\"}"
+    },
+    {
+      "method": "POST",
+      "path": "/api/shifts/batch",
+      "status": 401,
+      "result": "refused",
+      "body_start": "{\"type\":\"about:blank\",\"title\":\"Unauthorized\",\"status\":401,\"detail\":\"Sign in first.\"}"
+    },
+    {
+      "method": "POST",
+      "path": "/api/shifts/{shift_id}/assign",
+      "status": 401,
+      "result": "refused",
+      "body_start": "{\"type\":\"about:blank\",\"title\":\"Unauthorized\",\"status\":401,\"detail\":\"Sign in first.\"}"
+    },
+    {
+      "method": "POST",
+      "path": "/api/shifts/{shift_id}/cancel",
+      "status": 401,
+      "result": "refused",
+      "body_start": "{\"type\":\"about:blank\",\"title\":\"Unauthorized\",\"status\":401,\"detail\":\"Sign in first.\"}"
+    },
+    {
+      "method": "POST",
+      "path": "/api/sign-up",
+      "status": 422,
+      "result": "public",
+      "body_start": "{\"type\":\"about:blank\",\"title\":\"Unprocessable Content\",\"status\":422,\"errors\":[{\"location\":\"body.company_name\",\"message\":\"Field required\"},{\"location\":\"body.timezone\",\"message\":\"Field required\"},{\"location\":\"body.display_name\",\"message\":\"Field required\"},{\"location\":\"body.email\",\"message\":\"Field requi"
+    },
+    {
+      "method": "POST",
+      "path": "/api/teams",
+      "status": 401,
+      "result": "refused",
+      "body_start": "{\"type\":\"about:blank\",\"title\":\"Unauthorized\",\"status\":401,\"detail\":\"Sign in first.\"}"
+    },
+    {
+      "method": "POST",
+      "path": "/api/teams/{team_id}/archive",
+      "status": 401,
+      "result": "refused",
+      "body_start": "{\"type\":\"about:blank\",\"title\":\"Unauthorized\",\"status\":401,\"detail\":\"Sign in first.\"}"
+    },
+    {
+      "method": "POST",
+      "path": "/api/teams/{team_id}/members",
+      "status": 401,
+      "result": "refused",
+      "body_start": "{\"type\":\"about:blank\",\"title\":\"Unauthorized\",\"status\":401,\"detail\":\"Sign in first.\"}"
+    },
+    {
+      "method": "POST",
+      "path": "/api/time-off-requests",
+      "status": 401,
+      "result": "refused",
+      "body_start": "{\"type\":\"about:blank\",\"title\":\"Unauthorized\",\"status\":401,\"detail\":\"Sign in first.\"}"
+    },
+    {
+      "method": "POST",
+      "path": "/api/time-off-requests/{request_id}/approve",
+      "status": 401,
+      "result": "refused",
+      "body_start": "{\"type\":\"about:blank\",\"title\":\"Unauthorized\",\"status\":401,\"detail\":\"Sign in first.\"}"
+    },
+    {
+      "method": "POST",
+      "path": "/api/time-off-requests/{request_id}/cancel",
+      "status": 401,
+      "result": "refused",
+      "body_start": "{\"type\":\"about:blank\",\"title\":\"Unauthorized\",\"status\":401,\"detail\":\"Sign in first.\"}"
+    },
+    {
+      "method": "POST",
+      "path": "/api/time-off-requests/{request_id}/deny",
+      "status": 401,
+      "result": "refused",
+      "body_start": "{\"type\":\"about:blank\",\"title\":\"Unauthorized\",\"status\":401,\"detail\":\"Sign in first.\"}"
+    },
+    {
+      "method": "POST",
+      "path": "/api/time-off-requests/{request_id}/send-up",
+      "status": 401,
+      "result": "refused",
+      "body_start": "{\"type\":\"about:blank\",\"title\":\"Unauthorized\",\"status\":401,\"detail\":\"Sign in first.\"}"
+    },
+    {
+      "method": "POST",
+      "path": "/api/users",
+      "status": 401,
+      "result": "refused",
+      "body_start": "{\"type\":\"about:blank\",\"title\":\"Unauthorized\",\"status\":401,\"detail\":\"Sign in first.\"}"
+    },
+    {
+      "method": "POST",
+      "path": "/api/users/{user_id}/deactivate",
+      "status": 401,
+      "result": "refused",
+      "body_start": "{\"type\":\"about:blank\",\"title\":\"Unauthorized\",\"status\":401,\"detail\":\"Sign in first.\"}"
+    },
+    {
+      "method": "POST",
+      "path": "/api/users/{user_id}/reactivate",
+      "status": 401,
+      "result": "refused",
+      "body_start": "{\"type\":\"about:blank\",\"title\":\"Unauthorized\",\"status\":401,\"detail\":\"Sign in first.\"}"
+    },
+    {
+      "method": "POST",
+      "path": "/api/users/{user_id}/reset-link",
+      "status": 401,
+      "result": "refused",
+      "body_start": "{\"type\":\"about:blank\",\"title\":\"Unauthorized\",\"status\":401,\"detail\":\"Sign in first.\"}"
+    },
+    {
+      "method": "POST",
+      "path": "/api/users/{user_id}/setup-link",
+      "status": 401,
+      "result": "refused",
+      "body_start": "{\"type\":\"about:blank\",\"title\":\"Unauthorized\",\"status\":401,\"detail\":\"Sign in first.\"}"
+    },
+    {
+      "method": "POST",
+      "path": "/api/users/{user_id}/unlock",
+      "status": 401,
+      "result": "refused",
+      "body_start": "{\"type\":\"about:blank\",\"title\":\"Unauthorized\",\"status\":401,\"detail\":\"Sign in first.\"}"
+    },
+    {
+      "method": "PUT",
+      "path": "/api/departments/{department_id}/settings/{key}",
+      "status": 401,
+      "result": "refused",
+      "body_start": "{\"type\":\"about:blank\",\"title\":\"Unauthorized\",\"status\":401,\"detail\":\"Sign in first.\"}"
+    },
+    {
+      "method": "PUT",
+      "path": "/api/me/password",
+      "status": 401,
+      "result": "refused",
+      "body_start": "{\"type\":\"about:blank\",\"title\":\"Unauthorized\",\"status\":401,\"detail\":\"Sign in first.\"}"
+    },
+    {
+      "method": "PUT",
+      "path": "/api/time-off-requests/{request_id}/offers/{shift_id}",
+      "status": 401,
+      "result": "refused",
+      "body_start": "{\"type\":\"about:blank\",\"title\":\"Unauthorized\",\"status\":401,\"detail\":\"Sign in first.\"}"
+    }
+  ]
+}

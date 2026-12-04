@@ -12,8 +12,12 @@ The checklists for each audit are in the code repositories, next to the earlier 
 | [`run_zap.sh`](run_zap.sh) | OWASP ZAP, pinned by digest: `baseline` (passive scan of the pages) or `api` (active scan of every operation from the OpenAPI document) |
 | [`run_sqlmap.sh`](run_sqlmap.sh) | sqlmap, pinned in [`requirements.txt`](requirements.txt), on the endpoints that need no account: sign-in, redeeming a link, and (optionally) company sign-up |
 | [`xss-inputs.txt`](xss-inputs.txt) | inputs to type into every text field of every screen, with their sources |
+| [`csrf-test.html`](csrf-test.html) | a page on another origin (open it from disk) that tries a hidden form and a `fetch` against the signed-in app: both must fail (outside audit S4) |
+| [`frame-test.html`](frame-test.html) | a page that tries to frame the app's pages and an API answer: every frame must be refused (`frame-ancestors 'none'`, ASVS V3.4.6) |
+| [`make_large_bodies.py`](make_large_bodies.py) | writes the oversized sign-in bodies for the D2 and D4 rows, to paste into Burp Repeater |
+| [`redact_burp.py`](redact_burp.py) | replaces session cookies, CSRF tokens, passwords and link tokens in a saved Burp history with `<redacted>`, then checks nothing is left; run it before committing any Burp file |
 
-Burp Suite Community is used by hand (intercepting and changing requests); it has no script here. Save its project file and any notes in the same run folder as the other tools.
+Burp Suite Community is used by hand (intercepting and changing requests). Community cannot save projects: save the Proxy history with "Save items", redact it with `redact_burp.py`, and commit only the redacted file.
 
 ## 1. Start the local copy
 
