@@ -14,7 +14,7 @@ The rules, written down before anything is scored:
 1. Sources. Every request of the recorded ZAP API scan (audit/run_zap.sh with RECORD=1,
    messages.jsonl) and of the recorded sqlmap run (audit/run_sqlmap.sh, traffic-*.txt),
    both against the local copy at the final audits' commits. Harmless: every request of
-   the demo walk-through, saved from Burp and redacted (audit/redact_burp.py), if present.
+   the demo walk-through (audit/demo_walkthrough.py, requests.jsonl).
 2. Where values come from: the same three places the detection layer reads (query string
    values, path segments after /api/, and the strings inside a JSON body), each with its
    field name. In the walk-through, fields with secret-like names are left out, as the
@@ -43,13 +43,11 @@ DATA. They are read and written as text; nothing here runs or sends them.
 from __future__ import annotations
 
 import argparse
-import base64
 import hashlib
 import json
 import re
 import sys
 import tempfile
-import xml.etree.ElementTree as ET
 from collections import Counter
 from pathlib import Path
 from urllib.parse import parse_qsl, unquote, urlsplit
@@ -64,8 +62,8 @@ TUNING = REPO / "datasets" / "detection" / "tuning.jsonl"
 # The recorded runs (committed under results/audit/).
 ZAP_RUN = REPO / "results" / "audit" / "20261204T185844Z-zap-api"
 SQLMAP_RUN = REPO / "results" / "audit" / "20261204T190147Z-sqlmap"
-# The demo walk-through, saved from Burp and redacted; optional until it is recorded.
-WALKTHROUGH = REPO / "results" / "audit" / "walkthrough" / "proxy-history.redacted.xml"
+# The demo walk-through (audit/demo_walkthrough.py); optional until it is recorded.
+WALKTHROUGH_RUN = REPO / "results" / "audit" / "walkthrough"
 
 # The test set's seed and per-type limit (datasets/detection/sources.toml), reused so both
 # sets follow the same rule 3.
@@ -215,27 +213,24 @@ def sqlmap_entries(run: Path, counts: Counter[str]) -> list[Entry]:
     return entries
 
 
-def walkthrough_entries(history: Path, counts: Counter[str]) -> list[Entry]:
-    """Rules 1 to 3 for the demo walk-through: every value harmless, secret fields left out."""
-    if not history.exists():
+def walkthrough_entries(run: Path, counts: Counter[str]) -> list[Entry]:
+    """Rules 1 to 3 for the demo walk-through (audit/demo_walkthrough.py): every value
+    harmless, secret fields left out as the layer does."""
+    log = run / "requests.jsonl"
+    if not log.exists():
         counts["walkthrough missing"] += 1
         return []
     entries = []
-    root = ET.parse(history).getroot()  # noqa: S314 (our own redacted Burp export)
-    for number, item in enumerate(root.findall("item"), start=1):
-        found = item.find("request")
-        if found is None or not found.text:
-            continue
-        raw = found.text
-        if found.get("base64") == "true":
-            raw = base64.b64decode(raw).decode("utf-8", errors="replace")
-        _, target, body = split_raw(raw)
-        counts["walkthrough requests"] += 1
-        for name, value in request_values(target, body):
-            if any(is_secret(part) for part in re.split(r"[.\[\]]", name) if part):
-                counts["walkthrough secret fields left out"] += 1
-            else:
-                entries.append(Entry(HARMLESS, "walkthrough", name, number, value))
+    with log.open(encoding="utf-8") as lines:
+        for number, line in enumerate(lines, start=1):
+            request = json.loads(line)
+            body = "" if request["body"] is None else json.dumps(request["body"])
+            counts["walkthrough requests"] += 1
+            for name, value in request_values(request["target"], body):
+                if any(is_secret(part) for part in re.split(r"[.\[\]]", name) if part):
+                    counts["walkthrough secret fields left out"] += 1
+                else:
+                    entries.append(Entry(HARMLESS, "walkthrough", name, number, value))
     return entries
 
 
@@ -246,7 +241,7 @@ def build(out: Path) -> dict:
     """Every rule, in order; writes field.jsonl, summary.json, and SHA256SUMS to `out`."""
     counts: Counter[str] = Counter()
     entries = zap_entries(ZAP_RUN, counts) + sqlmap_entries(SQLMAP_RUN, counts)
-    entries += walkthrough_entries(WALKTHROUGH, counts)
+    entries += walkthrough_entries(WALKTHROUGH_RUN, counts)
     counts["collected"] = len(entries)
 
     # Rule 5: duplicates, then the per-type limit.
@@ -280,7 +275,7 @@ def build(out: Path) -> dict:
     lines = [json.dumps(row, ensure_ascii=True, sort_keys=True) for row in rows]
     (out / "field.jsonl").write_text("".join(line + "\n" for line in lines), encoding="ascii", newline="\n")
     summary = {
-        "runs": {"zap": ZAP_RUN.name, "sqlmap": SQLMAP_RUN.name, "walkthrough": WALKTHROUGH.exists()},
+        "runs": {"zap": ZAP_RUN.name, "sqlmap": SQLMAP_RUN.name, "walkthrough": WALKTHROUGH_RUN.name},
         "seed": SEED,
         "limit": LIMIT,
         "steps": dict(sorted(counts.items())),

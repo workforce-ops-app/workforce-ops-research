@@ -103,5 +103,35 @@ class SqlmapEntriesTest(unittest.TestCase):
         self.assertEqual(counts["sqlmap values equal to the template"], 3)  # password, path x2
 
 
+class WalkthroughEntriesTest(unittest.TestCase):
+    def test_every_value_is_harmless_and_secret_fields_are_left_out(self):
+        run = Path(tempfile.mkdtemp())
+        lines = [
+            {
+                "method": "POST",
+                "target": "/api/sessions",
+                "body": {"email": "a@example.org", "password": "<redacted>"},
+            },
+            {
+                "method": "POST",
+                "target": "/api/time-off-requests",
+                "body": {"reason": "I'll be at the dentist"},
+            },
+            {"method": "GET", "target": "/api/announcements?limit=20", "body": None},
+        ]
+        (run / "requests.jsonl").write_text("".join(json.dumps(x) + "\n" for x in lines), encoding="utf-8")
+        counts = Counter()
+        entries = bf.walkthrough_entries(run, counts)
+        found = [(e.label, e.file, e.text) for e in entries]
+        self.assertIn(("harmless", "body.reason", "I'll be at the dentist"), found)
+        self.assertNotIn("<redacted>", [e.text for e in entries])
+        self.assertEqual(counts["walkthrough secret fields left out"], 1)
+
+    def test_a_missing_walkthrough_is_counted_not_fatal(self):
+        counts = Counter()
+        self.assertEqual(bf.walkthrough_entries(Path(tempfile.mkdtemp()), counts), [])
+        self.assertEqual(counts["walkthrough missing"], 1)
+
+
 if __name__ == "__main__":
     unittest.main()
