@@ -3,11 +3,11 @@
 \section{Results}
 
 \subsection{RQ1: What can pattern matching detect reliably?}
-Table~\ref{tab:rq1} gives the scores of \texttt{detector-v1} on the test split, scored once (\texttt{results/detection/test-detector-v1}). By the threshold fixed beforehand (the lower ends of both 95\% intervals at least 90\%), only command injection was detected reliably. Path traversal reached 90\% in both measured values, but the lower end of its recall interval (87.2\%) did not, so this sample cannot show it. SQL injection, cross-site scripting, and format string or template injection were not detected reliably: precision stayed above 90\% for all three, but recall was 77.0\%, 89.2\%, and 72.6\%. The misses were mostly entries flagged as nothing (92 of 400 SQL injection entries); entries flagged as a wrong type were rare (at most 9 per type). No harmless entry was flagged: 0 of 124 tricky team entries (95\% interval 0.0 to 3.0\%) and 0 of 1,023 ordinary entries (0.0 to 0.4\%).
+Table~\ref{tab:rq1} presents the detection performance of \texttt{detector-v1} on the held-out test dataset. Of the five evaluated attack categories, only command injection satisfied the predefined reliability criteria, achieving a precision of 99.5\% and a recall of 97.5\%. Path traversal achieved measured precision and recall above 90\%; however, the lower bound of its recall confidence interval was 87.2\%, providing insufficient evidence of reliable detection. SQL injection, cross-site scripting, and format string or template injection did not satisfy the reliability criteria, primarily due to their respective recall values of 77.0\%, 89.2\%, and 72.6\%.
 
 \begin{table}[t]
 \centering
-\caption{Test split, \texttt{detector-v1}: precision and recall with Wilson 95\% intervals}
+\caption{Test split, \texttt{detector-v1}: precision and recall with Wilson 95\% confidence intervals}
 \label{tab:rq1}
 \small
 \begin{tabular}{@{}lrccr@{}}
@@ -23,12 +23,22 @@ Format string & 84 & 91.0 (81.8--95.8) & 72.6 (62.3--81.0) & 80.8 \\
 \end{tabular}
 \end{table}
 
-Matching one value took a median of 67.2~$\mu$s, and 694.3~$\mu$s at the 99th percentile, for the whole detector including normalization, on one laptop (the machine is recorded with the results). The detection layer itself, which runs inside every request, added a median of 53.5~$\mu$s before the answer was sent (59.5~$\mu$s at the 99th percentile) and 76.5~$\mu$s of work in all (123.0~$\mu$s), over 8,477 requests on the same laptop (\texttt{results/detection/layer-time-detector-v1}). The time before the answer depended mostly on the route: 35.5~$\mu$s for a JSON body sent to the announcements route, 57.0~$\mu$s for a query sent to the departments route, and 156.8~$\mu$s for the current-session route with no input, in the order of those routes in the table of 73 (5th, 15th, and 61st): the layer finds the route by trying each in turn, as the router does. Matching the patterns was not part of it: it ran later, in the worker thread. \pending{the field set from the attacker audits, scored with the same tag.}
+Across all five attack categories, missed detections were more common than incorrect attack classifications. No false positives were observed among the 1,147 benign test inputs, consisting of 124 intentionally challenging inputs and 1,023 ordinary inputs. The upper bounds of the 95\% Wilson confidence intervals for the observed false-positive rates were 3.0\% and 0.4\%, respectively.
+
+Supplementary performance measurements yielded a median detector execution time of 67.2~$\mu$s per input and a 99th percentile of 694.3~$\mu$s. The detection middleware introduced a median overhead of 53.5~$\mu$s before response completion and 76.5~$\mu$s in total request processing. Detailed performance measurements are available in the research repository.
+
+\pending{Include field dataset results obtained during the completed security audits using detector-v1. Report sample counts, detection performance by attack category, and any notable differences from the held-out test dataset.}
+
+\pending{Adjust table formatting to fit within the IEEE column width.}
 
 \subsection{RQ2: Internal or external threats?}
-\textbf{(a) Published data.} The 2026 DBIR attributes 88\% of breaches with a known actor to external actors and 12\% to internal ones \cite{dbir2026}. The internal share was 35\%, 18\%, and 12\% in the 2024, 2025, and 2026 editions \cite{dbir2024,dbir2025,dbir2026}; the DBIR links such swings mainly to changes in its data contributors, and most internal cases are errors rather than deliberate misuse. Internal shares are higher in some sectors, up to 44\% in public administration \cite{dbir2026}. The DBIR describes its data as a sample of convenience rather than a representative one \cite{dbir2026}, so these figures show which threat is more often observed in reported breaches, not its true prevalence.
 
-\textbf{(b) Our audits, as a case study.} \pending{findings per attacker profile (P1 to P4) and severity, from results/findings/.}
+\textbf{(a) Published data.} The 2026 Verizon Data Breach Investigations Report (DBIR) identifies external actors in 88\% of 22,345 breaches with known threat actors, compared to 12\% involving internal actors \cite{dbir2026}. External actors also accounted for the majority of reported breaches in the 2024 and 2025 editions, although the proportion involving internal actors varied considerably, from 35\% in 2024 to 18\% in 2025 and 12\% in 2026 \cite{dbir2024,dbir2025,dbir2026}. The reported proportion of internal actors also varies across industries, reaching 44\% in public administration in the 2026 report \cite{dbir2026}. These results indicate that external actors are more frequently associated with documented data breaches. However, the datasets are not representative of all security incidents, and internal actor classifications include both unintentional errors and deliberate misuse.
+
+\textbf{(b) WOA security audits.} \pending{Report the number of confirmed vulnerabilities associated with each attacker profile (P1--P4), grouped by severity. Identify which profiles could exploit each vulnerability and distinguish unique vulnerabilities from those accessible to multiple profiles. Document differences in testing coverage between attacker profiles and identify any profiles that were not evaluated. Compare the audit findings with the published breach data without treating vulnerability counts as estimates of real-world attack frequency.}
 
 \subsection{RQ3: The most vulnerable part of the system}
-\pending{findings grouped by component and severity; restore drill times as supporting evidence.}
+
+Confirmed vulnerabilities are grouped by affected application component and severity to evaluate the relative distribution of security weaknesses within WOA. This evaluation considers both the number of identified vulnerabilities and their potential security impact, rather than relying solely on vulnerability counts.
+
+\pending{Include a table summarizing confirmed vulnerabilities by application component and severity. Identify the component with the greatest concentration of vulnerabilities and the component containing the most severe vulnerabilities. Describe notable findings, their potential impact, and whether the results support the hypothesis that authorization is the most vulnerable component. Account for differences in testing coverage and component complexity when comparing findings.}
