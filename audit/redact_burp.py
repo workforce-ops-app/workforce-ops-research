@@ -79,7 +79,7 @@ def main() -> int:
     source, target = sys.argv[1], sys.argv[2]
 
     # Read the whole history; each <item> holds one request and its answer.
-    tree = ET.parse(source)
+    tree = ET.parse(source)  # noqa: S314 (our own Burp export; expat refuses external entities)
     items = tree.getroot().findall("item")
     for item in items:
         for tag in ("request", "response"):
@@ -96,7 +96,7 @@ def main() -> int:
 
     # Check the result: decode everything again and look for anything left.
     problems = 0
-    for item in ET.parse(target).getroot().findall("item"):
+    for item in ET.parse(target).getroot().findall("item"):  # noqa: S314 (the file just written)
         for tag in ("request", "response"):
             found = item.find(tag)
             if found is None or found.text is None:

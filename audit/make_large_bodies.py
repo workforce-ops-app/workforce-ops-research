@@ -19,7 +19,7 @@ import pathlib
 import sys
 
 # Every body uses a wrong password, so no request could ever sign anyone in.
-PASSWORD = "wrong password number one"
+WRONG_GUESS = "wrong password number one"
 
 
 def main() -> int:
@@ -30,16 +30,16 @@ def main() -> int:
     folder.mkdir(parents=True, exist_ok=True)
 
     # D2: one very long string in a field.
-    big = {"email": "a" * 3_000_000 + "@example.com", "password": PASSWORD}
+    big = {"email": "a" * 3_000_000 + "@example.com", "password": WRONG_GUESS}
     (folder / "d2-3mb-string.json").write_text(json.dumps(big), encoding="utf-8")
 
     # D2: thousands of keys the endpoint does not accept.
-    many = {"email": "x@example.com", "password": PASSWORD}
+    many = {"email": "x@example.com", "password": WRONG_GUESS}
     many.update({f"k{i}": i for i in range(5000)})
     (folder / "d2-5000-keys.json").write_text(json.dumps(many), encoding="utf-8")
 
     # D4: long repeated input of the kind that slows backtracking patterns (ReDoS).
-    slow = {"email": "a" * 10_000 + "!", "password": PASSWORD}
+    slow = {"email": "a" * 10_000 + "!", "password": WRONG_GUESS}
     (folder / "d4-10000-chars.json").write_text(json.dumps(slow), encoding="utf-8")
 
     print(f"wrote 3 bodies to {folder}")
