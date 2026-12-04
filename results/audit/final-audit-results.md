@@ -36,7 +36,7 @@ None reaches another company's data or acts without permission, so none needed a
 | What | Where it showed | Why it is not a finding |
 |---|---|---|
 | Detection misses SQL keywords split by comments (`UN/**/ION SEL/**/ECT`) | P2 R4 | Detection only records; queries use bound parameters (T1 passed). Input for RQ1 |
-| Detection did not record attack text in the sign-in body, in a 404 path, or in an announcement title (only the body) | sqlmap run (about 2,000 sign-in requests, one summary row), P1 T7 and R4, P3 T5 | Same as above; whether the sign-in body is skipped on purpose (it holds the password) is to be checked for RQ1 |
+| Detection did not record attack text in the sign-in body or in a 404 path | sqlmap run (about 2,000 sign-in requests), P1 T7 and R4 | Both by design (backend `docs/features/detection.md`): sign-in is a credential route, skipped entirely so a password can never enter detection (DE3), and a path that matches no route has no path values to read. An earlier note said the announcement title was missed too; the database shows it was recorded (`XSS-02` on `body.title`, in the same request as the body's three events) |
 | A link token's last character has four accepted spellings | P1 S5 | The token is 32 random bytes in 43 base64url characters; the last character's 2 low bits are padding that decoding drops (`app/auth/sessions.py:100`). No strength is lost |
 | Signing out leaves no `auth.signed_out` audit entry (signing in does) | P2 R1 | The session ends on the server (later requests 401); whether sign-out should be audited is a design question |
 | A successful password re-entry is not audited (a failed one is, `auth.reauth_failed`) | P3 R1 | As documented in backend `authentication.md` |
