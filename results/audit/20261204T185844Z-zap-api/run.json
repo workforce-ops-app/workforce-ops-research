@@ -1,0 +1,12 @@
+{
+  "tool": "zap-api",
+  "image": "zaproxy/zap-stable@sha256:9624669db72f54d86c4b46a7064518bd9bf79d8c61a4c31befa9923489f328af",
+  "target": "http://host.docker.internal:8080",
+  "origin_header": "http://host.docker.internal:8080",
+  "recorded": "1",
+  "started": "2026-12-04T18:58:45Z",
+  "finished": "2026-12-04T19:01:22Z",
+  "zap_exit_code": 2,
+  "backend_commit": "d22e23fab37f7fee48d4f285497c8f80ef9118ca",
+  "frontend_commit": "36e90f106d7b6723d02fe2899801c996e9a67e96"
+}

@@ -1,0 +1,36 @@
+{"method": "POST", "target": "/api/sessions", "body": {"email": "kai.tanaka@example.org", "password": "<redacted>"}}
+{"method": "GET", "target": "/api/sessions/current", "body": null}
+{"method": "GET", "target": "/api/announcements?limit=20", "body": null}
+{"method": "GET", "target": "/api/shifts?from=2026-12-04&to=2026-12-18&mine=true", "body": null}
+{"method": "GET", "target": "/api/time-off-requests?mine=true", "body": null}
+{"method": "POST", "target": "/api/time-off-requests", "body": {"first_day": "2026-12-07", "last_day": "2026-12-07", "reason": "Family visiting from out of town, I'd like the day to pick them up from the airport.", "offer_coverage": true}}
+{"method": "POST", "target": "/api/time-off-requests", "body": {"first_day": "2026-12-28", "last_day": "2026-12-28", "reason": "Dentist appointment in the morning, then my kid's school play at 2:30."}}
+{"method": "GET", "target": "/api/time-off-requests?mine=true", "body": null}
+{"method": "DELETE", "target": "/api/sessions/current", "body": null}
+{"method": "POST", "target": "/api/sessions", "body": {"email": "lena.fischer@example.org", "password": "<redacted>"}}
+{"method": "GET", "target": "/api/time-off-requests/offerable", "body": null}
+{"method": "PUT", "target": "/api/time-off-requests/01a242fe-317e-7568-a8d3-f6df4b4a5722/offers/01a23ce1-7352-7f36-b162-91ac3fcbebbd", "body": {"answer": "cover"}}
+{"method": "DELETE", "target": "/api/sessions/current", "body": null}
+{"method": "POST", "target": "/api/sessions", "body": {"email": "isabel.cruz@example.org", "password": "<redacted>"}}
+{"method": "GET", "target": "/api/time-off-requests/waiting", "body": null}
+{"method": "GET", "target": "/api/time-off-requests/01a242fe-317e-7568-a8d3-f6df4b4a5722", "body": null}
+{"method": "POST", "target": "/api/time-off-requests/01a242fe-317e-7568-a8d3-f6df4b4a5722/approve", "body": {"comment": "Approved. Lena is covering your shift, thanks for sorting it out early."}}
+{"method": "POST", "target": "/api/time-off-requests/01a242fe-39ee-739c-9aca-fc4f243f9dc7/deny", "body": {"comment": "Sorry, we're short that week because of the inventory count. Can you move it to the week after?"}}
+{"method": "GET", "target": "/api/shifts?from=2026-12-04&to=2026-12-18", "body": null}
+{"method": "PATCH", "target": "/api/shifts/01a23ce1-7af3-725c-8374-88072401e34d", "body": {"notes": "Please restock the walk-in and label anything opened before you leave."}}
+{"method": "GET", "target": "/api/announcements/audiences", "body": null}
+{"method": "POST", "target": "/api/announcements", "body": {"audience_type": "department", "department_id": "01a23ce1-66da-79ea-84d0-c85bfefdf9bd", "title": "New prep checklist starts Monday", "body": "Hi everyone, starting Monday we're using the new prep checklist on the clipboard by the walk-in. Initial each item as you finish it, and let me know if anything on the list doesn't make sense. Thanks for all the hard work this month!"}}
+{"method": "DELETE", "target": "/api/sessions/current", "body": null}
+{"method": "POST", "target": "/api/sessions", "body": {"email": "henry.adams@example.org", "password": "<redacted>"}}
+{"method": "GET", "target": "/api/departments", "body": null}
+{"method": "GET", "target": "/api/users?limit=50", "body": null}
+{"method": "POST", "target": "/api/users", "body": {"display_name": "Jordan Ellis", "email": "jordan.ellis@example.org", "department_id": "01a23ce1-66da-79ea-84d0-c85bfefdf9bd"}}
+{"method": "GET", "target": "/api/teams", "body": null}
+{"method": "PATCH", "target": "/api/teams/01a23ce1-66e6-7b70-9006-25ebe7e6ab08", "body": {"name": "Weekend Crew (Sat & Sun)"}}
+{"method": "PATCH", "target": "/api/teams/01a23ce1-66e6-7b70-9006-25ebe7e6ab08", "body": {"name": "Weekend Crew"}}
+{"method": "DELETE", "target": "/api/sessions/current", "body": null}
+{"method": "POST", "target": "/api/sessions", "body": {"email": "grace.kim@example.org", "password": "<redacted>"}}
+{"method": "GET", "target": "/api/owners", "body": null}
+{"method": "GET", "target": "/api/approval-requests", "body": null}
+{"method": "POST", "target": "/api/announcements", "body": {"audience_type": "company", "title": "Holiday hours and the team dinner", "body": "We'll close early at 4 pm on Christmas Eve and stay closed on Christmas Day. The team dinner is on Saturday the 19th at 6:30 at Rosa's on Main Street; partners are welcome. Please reply to your manager by Friday so we can book the right table size."}}
+{"method": "DELETE", "target": "/api/sessions/current", "body": null}

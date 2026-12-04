@@ -1,0 +1,76 @@
+{
+  "runs": {
+    "zap": "20261204T185844Z-zap-api",
+    "sqlmap": "20261204T190147Z-sqlmap",
+    "walkthrough": "20261204T213750Z-walkthrough"
+  },
+  "seed": 20261112,
+  "limit": 1000,
+  "steps": {
+    "collected": 9608,
+    "duplicates removed": 4959,
+    "equal to a tuning entry": 6,
+    "sqlmap protection-check values": 2,
+    "sqlmap requests": 2714,
+    "sqlmap values equal to the template": 5987,
+    "walkthrough requests": 36,
+    "walkthrough secret fields left out": 5,
+    "zap baseline requests": 597,
+    "zap rule 0 requests": 95,
+    "zap rule 20019 requests": 909,
+    "zap rule 30001 requests": 101,
+    "zap rule 30002 requests": 303,
+    "zap rule 40003 requests": 707,
+    "zap rule 40008 requests": 101,
+    "zap rule 40009 requests": 404,
+    "zap rule 40018 requests": 2270,
+    "zap rule 40042 requests": 3,
+    "zap rule 7 requests": 1010,
+    "zap rule 90017 requests": 412,
+    "zap rule 90019 requests": 808,
+    "zap rule 90020 requests": 1919,
+    "zap rule 90021 requests": 303,
+    "zap rule 90034 requests": 25,
+    "zap rule 90035 requests": 1414,
+    "zap rule 90036 requests": 1212,
+    "zap values equal to a baseline value": 51335,
+    "zap values from excluded rules": 4659
+  },
+  "entries": {
+    "command_injection": 243,
+    "format_string": 1000,
+    "harmless": 45,
+    "sql_injection": 1000
+  },
+  "entries_by_source": {
+    "command_injection zap": 243,
+    "format_string zap": 1000,
+    "harmless walkthrough": 45,
+    "sql_injection sqlmap": 923,
+    "sql_injection zap": 77
+  },
+  "zap_labels": {
+    "40018": "sql_injection",
+    "90020": "command_injection",
+    "30002": "format_string",
+    "90035": "format_string",
+    "90036": "format_string",
+    "6": "path_traversal",
+    "40012": "xss",
+    "40014": "xss"
+  },
+  "zap_excluded": {
+    "0": "Directory Browsing: requests for folder listings, no injected value",
+    "7": "Remote File Inclusion: outside URLs, another attack type",
+    "20019": "External Redirect: outside URLs, another attack type",
+    "30001": "Buffer Overflow: long runs of one character, another attack type",
+    "40003": "CRLF Injection: header splitting, another attack type",
+    "40008": "Parameter Tampering: missing or odd values, not an injection",
+    "40009": "Server Side Include: another attack type",
+    "40042": "Spring Actuator check: a probe for one framework, no injected value",
+    "90017": "XSLT Injection: another attack type",
+    "90019": "Server Side Code Injection: PHP and ASP code, another attack type",
+    "90021": "XPath Injection: another attack type",
+    "90034": "Cloud Metadata: a probe for one address, no injected value"
+  }
+}

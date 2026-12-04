@@ -1,0 +1,393 @@
+{
+  "header": {
+    "command": "python -m scripts.score_detection --split field --backend-ref detector-v1",
+    "dataset_sha256": {
+      "field.jsonl": "0a0dc7f78d1da2e4b2978b82d3ccacabf3afdda5fd75127929dcbc709830c9da"
+    },
+    "detector": {
+      "clean": true,
+      "commit": "5444b035821155f23fb669d8ba30a803c58db769",
+      "version": "detector-v1"
+    },
+    "machine": {
+      "cpus": 12,
+      "processor": "Intel64 Family 6 Model 165 Stepping 2, GenuineIntel",
+      "python": "3.13.15",
+      "system": "Windows-11-10.0.26200-SP0"
+    },
+    "reliable_threshold": 0.9,
+    "research_commit": "c566679676b741981fa6c5e8995c01877f7ae37b-dirty",
+    "script": "scripts/score_detection.py",
+    "split": "field"
+  },
+  "scores": {
+    "confusion": {
+      "columns": [
+        "sql_injection",
+        "xss",
+        "path_traversal",
+        "command_injection",
+        "format_string",
+        "none"
+      ],
+      "counts": {
+        "command_injection": {
+          "command_injection": 45,
+          "format_string": 0,
+          "none": 61,
+          "path_traversal": 182,
+          "sql_injection": 0,
+          "xss": 0
+        },
+        "format_string": {
+          "command_injection": 1,
+          "format_string": 566,
+          "none": 432,
+          "path_traversal": 0,
+          "sql_injection": 1,
+          "xss": 0
+        },
+        "harmless": {
+          "command_injection": 0,
+          "format_string": 0,
+          "none": 45,
+          "path_traversal": 0,
+          "sql_injection": 0,
+          "xss": 0
+        },
+        "path_traversal": {
+          "command_injection": 0,
+          "format_string": 0,
+          "none": 0,
+          "path_traversal": 0,
+          "sql_injection": 0,
+          "xss": 0
+        },
+        "sql_injection": {
+          "command_injection": 0,
+          "format_string": 0,
+          "none": 52,
+          "path_traversal": 0,
+          "sql_injection": 948,
+          "xss": 0
+        },
+        "xss": {
+          "command_injection": 0,
+          "format_string": 0,
+          "none": 0,
+          "path_traversal": 0,
+          "sql_injection": 0,
+          "xss": 0
+        }
+      },
+      "rows": [
+        "sql_injection",
+        "xss",
+        "path_traversal",
+        "command_injection",
+        "format_string",
+        "harmless"
+      ]
+    },
+    "entries": {
+      "command_injection": 243,
+      "format_string": 1000,
+      "harmless": 45,
+      "sql_injection": 1000
+    },
+    "false_alarms": {
+      "by_source": {
+        "walkthrough": {
+          "ci": [
+            0.0,
+            0.07865159873288838
+          ],
+          "flagged": 0,
+          "rate": 0.0,
+          "total": 45
+        }
+      },
+      "ordinary": {
+        "ci": null,
+        "flagged": 0,
+        "rate": null,
+        "total": 0
+      },
+      "tricky": {
+        "ci": null,
+        "flagged": 0,
+        "rate": null,
+        "total": 0
+      }
+    },
+    "per_type": {
+      "command_injection": {
+        "entries": 243,
+        "f1": 0.31141868512110726,
+        "false_negatives": 198,
+        "false_positives": 1,
+        "precision": 0.9782608695652174,
+        "precision_ci": [
+          0.8866470547848865,
+          0.9961521457419497
+        ],
+        "recall": 0.18518518518518517,
+        "recall_by_source": {
+          "zap": {
+            "flagged": 45,
+            "recall": 0.18518518518518517,
+            "total": 243
+          }
+        },
+        "recall_ci": [
+          0.14137875660453653,
+          0.2387901958438471
+        ],
+        "true_positives": 45,
+        "verdict": "not reliable"
+      },
+      "format_string": {
+        "entries": 1000,
+        "f1": 0.722860791826309,
+        "false_negatives": 434,
+        "false_positives": 0,
+        "precision": 1.0,
+        "precision_ci": [
+          0.9932587235252345,
+          1.0
+        ],
+        "recall": 0.566,
+        "recall_by_source": {
+          "zap": {
+            "flagged": 566,
+            "recall": 0.566,
+            "total": 1000
+          }
+        },
+        "recall_ci": [
+          0.5350866438157509,
+          0.5964082240641557
+        ],
+        "true_positives": 566,
+        "verdict": "not reliable"
+      },
+      "path_traversal": {
+        "entries": 0,
+        "f1": 0.0,
+        "false_negatives": 0,
+        "false_positives": 182,
+        "precision": 0.0,
+        "precision_ci": [
+          0.0,
+          0.020670623471593007
+        ],
+        "recall": null,
+        "recall_by_source": {},
+        "recall_ci": null,
+        "true_positives": 0,
+        "verdict": "not reliable"
+      },
+      "sql_injection": {
+        "entries": 1000,
+        "f1": 0.9728065674704977,
+        "false_negatives": 52,
+        "false_positives": 1,
+        "precision": 0.9989462592202318,
+        "precision_ci": [
+          0.9940554679083179,
+          0.9998139646540266
+        ],
+        "recall": 0.948,
+        "recall_by_source": {
+          "sqlmap": {
+            "flagged": 891,
+            "recall": 0.9653304442036836,
+            "total": 923
+          },
+          "zap": {
+            "flagged": 57,
+            "recall": 0.7402597402597403,
+            "total": 77
+          }
+        },
+        "recall_ci": [
+          0.93244426068072,
+          0.9601269637162226
+        ],
+        "true_positives": 948,
+        "verdict": "reliable"
+      },
+      "xss": {
+        "entries": 0,
+        "f1": null,
+        "false_negatives": 0,
+        "false_positives": 0,
+        "precision": null,
+        "precision_ci": null,
+        "recall": null,
+        "recall_by_source": {},
+        "recall_ci": null,
+        "true_positives": 0,
+        "verdict": "not reliable"
+      }
+    }
+  },
+  "timing": {
+    "detector": {
+      "median_ns": 90325,
+      "p99_ns": 852950
+    },
+    "per_pattern": {
+      "CMD-01": {
+        "median_ns": 1100,
+        "p99_ns": 11600
+      },
+      "CMD-02": {
+        "median_ns": 3600,
+        "p99_ns": 52400
+      },
+      "CMD-03": {
+        "median_ns": 700,
+        "p99_ns": 1300
+      },
+      "CMD-04": {
+        "median_ns": 1700,
+        "p99_ns": 12700
+      },
+      "CMD-05": {
+        "median_ns": 4650,
+        "p99_ns": 64600
+      },
+      "FMT-01": {
+        "median_ns": 800,
+        "p99_ns": 1700
+      },
+      "FMT-02": {
+        "median_ns": 700,
+        "p99_ns": 1400
+      },
+      "FMT-05": {
+        "median_ns": 1700,
+        "p99_ns": 13600
+      },
+      "FMT-06": {
+        "median_ns": 800,
+        "p99_ns": 1600
+      },
+      "FMT-07": {
+        "median_ns": 800,
+        "p99_ns": 6300
+      },
+      "FMT-08": {
+        "median_ns": 700,
+        "p99_ns": 1500
+      },
+      "PATH-01": {
+        "median_ns": 2000,
+        "p99_ns": 20500
+      },
+      "PATH-02": {
+        "median_ns": 4100,
+        "p99_ns": 64100
+      },
+      "PATH-03": {
+        "median_ns": 700,
+        "p99_ns": 1300
+      },
+      "PATH-04": {
+        "median_ns": 3500,
+        "p99_ns": 38850
+      },
+      "PATH-05": {
+        "median_ns": 4300,
+        "p99_ns": 56400
+      },
+      "PATH-06": {
+        "median_ns": 4400,
+        "p99_ns": 65300
+      },
+      "SQLI-01": {
+        "median_ns": 1300,
+        "p99_ns": 10500
+      },
+      "SQLI-02": {
+        "median_ns": 1700,
+        "p99_ns": 21600
+      },
+      "SQLI-03": {
+        "median_ns": 700,
+        "p99_ns": 2500
+      },
+      "SQLI-04": {
+        "median_ns": 1300,
+        "p99_ns": 7300
+      },
+      "SQLI-05": {
+        "median_ns": 2300,
+        "p99_ns": 27900
+      },
+      "SQLI-06": {
+        "median_ns": 2200,
+        "p99_ns": 26800
+      },
+      "SQLI-07": {
+        "median_ns": 3100,
+        "p99_ns": 39800
+      },
+      "SQLI-08": {
+        "median_ns": 2700,
+        "p99_ns": 46800
+      },
+      "SQLI-09": {
+        "median_ns": 4100,
+        "p99_ns": 33900
+      },
+      "SQLI-10": {
+        "median_ns": 6800,
+        "p99_ns": 97400
+      },
+      "SQLI-11": {
+        "median_ns": 3100,
+        "p99_ns": 40000
+      },
+      "XSS-01": {
+        "median_ns": 700,
+        "p99_ns": 1300
+      },
+      "XSS-02": {
+        "median_ns": 700,
+        "p99_ns": 2200
+      },
+      "XSS-03": {
+        "median_ns": 2100,
+        "p99_ns": 22900
+      },
+      "XSS-04": {
+        "median_ns": 700,
+        "p99_ns": 1300
+      },
+      "XSS-05": {
+        "median_ns": 2000,
+        "p99_ns": 23200
+      },
+      "XSS-06": {
+        "median_ns": 1650,
+        "p99_ns": 12700
+      },
+      "XSS-07": {
+        "median_ns": 1400,
+        "p99_ns": 12050
+      },
+      "XSS-08": {
+        "median_ns": 2200,
+        "p99_ns": 30400
+      },
+      "XSS-09": {
+        "median_ns": 700,
+        "p99_ns": 1300
+      }
+    },
+    "repeats": 100,
+    "values": 2288
+  }
+}

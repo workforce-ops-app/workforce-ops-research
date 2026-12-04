@@ -181,8 +181,19 @@ def main(argv: list[str]) -> int:
         walk.send("GET", "/api/announcements?limit=20")
         end = today + timedelta(days=14)
         _, mine = walk.send("GET", f"/api/shifts?from={today}&to={end}&mine=true", step="my shifts")
-        future = [s for s in items(mine) if s["starts_at"][:10] > str(today)]
-        day = future[0]["starts_at"][:10] if future else str(today + timedelta(days=3))
+        # Offers close the day before time off starts, so the day must be at least two days
+        # away, and it must not fall inside one of his requests that is still open.
+        _, own = walk.send("GET", "/api/time-off-requests?mine=true", step="my requests")
+        taken = {
+            str(date.fromisoformat(r["first_day"]) + timedelta(days=n))
+            for r in items(own)
+            if r["status"] in ("collecting", "pending", "escalated", "approved")
+            for n in range((date.fromisoformat(r["last_day"]) - date.fromisoformat(r["first_day"])).days + 1)
+        }
+        soonest = str(today + timedelta(days=2))
+        days = [s["starts_at"][:10] for s in items(mine)]
+        future = [d for d in days if d >= soonest and d not in taken]
+        day = future[0] if future else str(today + timedelta(days=3))
         _, first = walk.send(
             "POST",
             "/api/time-off-requests",
@@ -196,7 +207,7 @@ def main(argv: list[str]) -> int:
             {"first_day": later, "last_day": later, "reason": LATER_TIME_OFF_REASON},
             "later time off",
         )
-        walk.send("GET", "/api/time-off-requests")
+        walk.send("GET", "/api/time-off-requests?mine=true")
         walk.sign_out()
 
         # Section 3: Employee B (Lena) offers to cover Kai's shift.
@@ -216,7 +227,7 @@ def main(argv: list[str]) -> int:
         # and posts a department announcement.
         walk.sign_in("Isabel", "Cruz")
         walk.send("GET", "/api/time-off-requests/waiting")
-        if isinstance(first, dict):
+        if isinstance(first, dict) and "id" in first:
             walk.send("GET", f"/api/time-off-requests/{first['id']}")
             walk.send(
                 "POST",
@@ -224,7 +235,7 @@ def main(argv: list[str]) -> int:
                 {"comment": APPROVE_COMMENT},
                 "approve",
             )
-        if isinstance(second, dict):
+        if isinstance(second, dict) and "id" in second:
             walk.send(
                 "POST", f"/api/time-off-requests/{second['id']}/deny", {"comment": DENY_COMMENT}, "deny"
             )

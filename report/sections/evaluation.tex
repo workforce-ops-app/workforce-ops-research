@@ -28,7 +28,26 @@ Across all five attack categories, missed detections were more common than incor
 
 Supplementary performance measurements yielded a median detector execution time of 67.2~$\mu$s per input and a 99th percentile of 694.3~$\mu$s. The detection middleware introduced a median overhead of 53.5~$\mu$s before the response was sent and 76.5~$\mu$s in total request processing. Pattern matching itself runs in a worker thread after the response is sent, so it is not part of this overhead. Detailed performance measurements are available in the research repository.
 
-The final audits gave first qualitative evidence on audit traffic. The detector recorded SQL injection written in mixed case and double URL-encoded, but missed keywords split by inline comments (\texttt{UN/**/ION SEL/**/ECT}). Attack text in the sign-in body and in the path of an unknown route produced no events, both by design: credential routes are not inspected, so that a password can never enter the detection layer, and a path that matches no route has no path values. The sqlmap run against sign-in was therefore invisible to detection. Because the detector only records, none of these gaps opened a way into the application. \pending{Score detector-v1 on the field set built from the audit traffic (results/audit/), report sample counts and performance by attack category.}
+The final audits gave first qualitative evidence on audit traffic. The detector recorded SQL injection written in mixed case and double URL-encoded, but missed keywords split by inline comments (\texttt{UN/**/ION SEL/**/ECT}). Attack text in the sign-in body and in the path of an unknown route produced no events, both by design: credential routes are not inspected, so that a password can never enter the detection layer, and a path that matches no route has no path values. The sqlmap run against sign-in was therefore invisible to detection. Because the detector only records, none of these gaps opened a way into the application. 
+
+Table~\ref{tab:field} presents \texttt{detector-v1} on the field dataset, scored once after the test set. SQL injection met the reliability criterion on tool traffic, with a recall of 94.8\% (96.5\% on sqlmap requests, 74.0\% on ZAP requests). Command injection, the only type that was reliable on the test set, had a recall of 18.5\%. Most of its entries were still recorded, under another type: 182 of the 243 (74.9\%) were flagged, 137 of them only as path traversal, because ZAP's probes read \texttt{/etc/passwd} or \texttt{win.ini}. All 61 unflagged entries were PowerShell probes (\texttt{;get-help}). Format string recall was 56.6\%, and 431 of its 432 misses were template expressions in forms the patterns do not cover, such as \texttt{\{2662*2759\}} and \texttt{\#set(\$x=1682*8772)}. None of the 45 harmless walk-through values was flagged (upper bound 7.9\%). The median detector time was 90.3~$\mu$s per value.
+
+\begin{table}[t]
+\centering
+\caption{Field split, \texttt{detector-v1}: tool traffic from the audits, with Wilson 95\% confidence intervals}
+\label{tab:field}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lrccr@{}}
+\toprule
+Type & $n$ & Precision \% & Recall \% & $F_1$ \\
+\midrule
+SQL injection & 1000 & 99.9 (99.4--100.0) & 94.8 (93.2--96.0) & 97.3 \\
+Command inj. & 243 & 97.8 (88.7--99.6) & 18.5 (14.1--23.9) & 31.1 \\
+Format string & 1000 & 100.0 (99.3--100.0) & 56.6 (53.5--59.6) & 72.3 \\
+\bottomrule
+\end{tabular}
+\end{table}
 
 
 \subsection{RQ2: Internal or external threats?}

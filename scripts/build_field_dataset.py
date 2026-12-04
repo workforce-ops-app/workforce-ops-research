@@ -63,7 +63,7 @@ TUNING = REPO / "datasets" / "detection" / "tuning.jsonl"
 ZAP_RUN = REPO / "results" / "audit" / "20261204T185844Z-zap-api"
 SQLMAP_RUN = REPO / "results" / "audit" / "20261204T190147Z-sqlmap"
 # The demo walk-through (audit/demo_walkthrough.py); optional until it is recorded.
-WALKTHROUGH_RUN = REPO / "results" / "audit" / "walkthrough"
+WALKTHROUGH_RUN = REPO / "results" / "audit" / "20261204T213750Z-walkthrough"
 
 # The test set's seed and per-type limit (datasets/detection/sources.toml), reused so both
 # sets follow the same rule 3.
