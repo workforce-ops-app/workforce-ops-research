@@ -4,7 +4,36 @@
 \section{Methodology}
 
 \subsection{Threat model}
-Prior to implementation, a data-flow diagram was constructed to represent the application's architecture, data flows, and trust boundaries. Threats were identified and classified using the STRIDE threat modeling framework, which categorizes threats as spoofing, tampering, repudiation, information disclosure, denial of service, and elevation of privilege \cite{shostack2014}. Four attacker profiles were defined based on their initial level of access: an unauthenticated external attacker (P1), a malicious employee (P2), a compromised manager or administrator (P3), and rogue platform staff with server or database access (P4). Each identified threat was assigned a unique identifier, associated attacker profiles, corresponding security controls, and verification procedures. These identifiers provide traceability between the threat model, security requirements, regression tests, and audit findings. \pending{Include data-flow diagram.}
+Prior to implementation, a data-flow diagram was constructed to represent the application's architecture, data flows, and trust boundaries. Threats were identified and classified using the STRIDE threat modeling framework, which categorizes threats as spoofing, tampering, repudiation, information disclosure, denial of service, and elevation of privilege \cite{shostack2014}. Four attacker profiles were defined based on their initial level of access: an unauthenticated external attacker (P1), a malicious employee (P2), a compromised manager or administrator (P3), and rogue platform staff with server or database access (P4). Each identified threat was assigned a unique identifier, associated attacker profiles, corresponding security controls, and verification procedures. These identifiers provide traceability between the threat model, security requirements, regression tests, and audit findings. Fig.~\ref{fig:dfd} shows the data-flow diagram and its trust boundaries.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[
+  font=\scriptsize, node distance=4mm and 5mm,
+  box/.style={draw, rounded corners=1pt, align=center, inner sep=2pt, minimum height=7mm},
+  zone/.style={draw, dashed, inner sep=2.5pt, rounded corners=2pt},
+  zlabel/.style={font=\tiny\itshape, anchor=south west, inner sep=1pt}]
+  \node[box] (user) {Browser\\(employee to owner)};
+  \node[box, below=of user] (att) {Outside\\attacker};
+  \node[box, right=8mm of user, yshift=-5.5mm] (nginx) {nginx\\pages, headers};
+  \node[box, right=of nginx] (api) {API\\sign-in, permissions,\\company filter, audit,\\detection};
+  \node[box, below=of api] (db) {MySQL\\(limited grants)};
+  \node[box, above=of api] (sec) {Secrets\\(signing key)};
+  \node[box, left=of db] (ops) {Operator\\(migrations)};
+  \draw[->] (user) -- node[above, sloped, font=\tiny] {cookie, CSRF} (nginx);
+  \draw[->, dashed] (att) -- (nginx);
+  \draw[->] (nginx) -- node[above, font=\tiny] {/api} (api);
+  \draw[->] (api) -- node[right, font=\tiny] {bound queries} (db);
+  \draw[->] (api) -- (sec);
+  \draw[->] (ops) -- (db);
+  \node[zone, fit=(user)(att)] (z1) {};
+  \node[zlabel] at (z1.north west) {Internet (untrusted)};
+  \node[zone, fit=(nginx)(api)] (z2) {};
+  \node[zlabel] at (z2.north west) {Application host};
+\end{tikzpicture}
+\caption{Data-flow diagram used for the STRIDE analysis. Dashed boxes are trust boundaries; every company's data shares the database and must never cross between companies.}
+\label{fig:dfd}
+\end{figure}
 
 \subsection{Audits}
 Security audits were conducted against applicable requirements of OWASP ASVS Level 2 \cite{asvs5}. All audits were restricted to locally deployed instances of WOA to maintain a controlled testing environment. Both authors participated in the evaluation of the application rather than independently auditing only the components they developed, reducing potential bias associated with evaluating one's own implementation. The backend was first reviewed against ASVS before the midterm; that audit was completed on October 12, 2026, with 111 of 201 requirements in scope passing and 18 failing. The final audits were conducted on December 3 and 4, 2026, on a single local instance built from the combined code of all open pull requests (backend commit \texttt{d22e23f}, frontend commit \texttt{36e90f1}) and seeded with demonstration data for two companies. They comprised an external-attacker audit (P1: 25 threats from the threat model and every API operation), an internal-user audit (P2: 28 threats; P3: 22 threats), and a frontend audit of 26 ASVS requirements together with a cross-site scripting pass over 12 input locations. Rogue platform staff (P4) were addressed by design reviews and the midterm audit but were not attacked.
@@ -20,7 +49,7 @@ A regular expression-based detector was implemented to identify five categories 
 
 \textbf{Scoring.} The dataset was divided into a 60\% tuning split and a 40\% test split, stratified by attack category and source while preserving near-duplicate groupings. The resulting splits were committed alongside SHA-256 checksums prior to pattern tuning (research commit \texttt{fdb0563}). Detection patterns were developed and refined using the tuning dataset before the finalized detector was tagged as \texttt{detector-v1} (backend commit \texttt{5444b03}). The finalized detector was subsequently evaluated on the held-out test dataset. The scoring script verifies dataset integrity and detector version and prevents repeated evaluations of the test dataset using the same detector tag when an existing result is present. Precision, recall, and $F_1$ scores were calculated independently for each attack category, with 95\% Wilson confidence intervals calculated for precision and recall \cite{wilson1927}. A confusion matrix was generated to identify missed detections and incorrect classifications. Because a single input may match multiple attack categories, each matching category was evaluated independently. False-positive rates were additionally calculated separately for challenging and ordinary benign inputs.
 
-\textbf{Performance measurement.} As a supplementary evaluation, detector execution time and middleware overhead were measured to assess the computational cost associated with pattern-based detection. Measurements were repeated 100 times per input or request configuration, with median and 99th percentile execution times reported. \pending{Document experimental hardware and software environment.}
+\textbf{Performance measurement.} As a supplementary evaluation, detector execution time and middleware overhead were measured to assess the computational cost associated with pattern-based detection. Measurements were repeated 100 times per input or request configuration, with median and 99th percentile execution times reported. All measurements and audits ran on one Windows~11 workstation with a 12-thread Intel processor. The detector was timed under Python 3.13.15; the application ran in Docker containers built from \texttt{python:3.13-slim} (Python 3.13.18), \texttt{nginx:1.31-alpine3.24} (nginx 1.31.10), and MySQL 8.4.
 
 \textbf{Reliability criteria.} Prior to evaluating the test dataset, both authors established a minimum reliability threshold of 90\% for both precision and recall. An attack category was considered reliably detected only when the lower bounds of both 95\% Wilson confidence intervals met this threshold. Categories whose measured precision and recall met the threshold, but whose confidence intervals did not, were classified as having insufficient evidence of reliable detection. Categories whose measured precision or recall fell below the threshold were classified as not reliably detected.
 

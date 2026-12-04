@@ -4,6 +4,7 @@
     python -m scripts.score_detection --split tuning --backend-ref <commit>
     python -m scripts.score_detection --split tuning --backend-path ../workforce-ops-backend
     python -m scripts.score_detection --split test --backend-ref detector-v1   # once (DS3)
+    python -m scripts.score_detection --split field --backend-ref detector-v1  # once (#30)
 
 What it does, in order (the measures are in the backend's docs/features/detection.md,
 "Question and measures", and in report/sections/methodology.tex):
@@ -56,6 +57,10 @@ from scripts.build_detection_datasets import CONFIG, DATASET, HARMLESS, fetch_re
 
 REPO = Path(__file__).resolve().parent.parent
 RESULTS = REPO / "results" / "detection"
+# The field set (#30) lives in its own folder, built by scripts/build_field_dataset.py.
+FIELD_DATASET = REPO / "datasets" / "field"
+# Splits scored once, with a tagged detector only: the held-out test set and the field set.
+ONCE = ("test", "field")
 CACHE = REPO / ".cache" / "backend-detector"
 BACKEND = "workforce-ops-backend"
 
@@ -593,14 +598,17 @@ def result_name(split: str, detector: Detector) -> str:
 
 
 def check_allowed(split: str, ref: str | None, path: Path | None, out: Path) -> None:
-    """Step 2's rules for the test split: a detector-v<N> tag from GitHub, scored once."""
-    if split != "test":
+    """Step 2's rules for the test and field splits: a detector-v<N> tag from GitHub,
+    scored once."""
+    if split not in ONCE:
         return
     if path is not None or ref is None or not TAG.fullmatch(ref):
-        raise SystemExit("the test split is scored only with a tagged detector: --backend-ref detector-v<N>")
-    if (out / f"test-{ref}.json").exists():
         raise SystemExit(
-            f"test-{ref} is already scored; a changed detector is a new version with its own tag"
+            f"the {split} split is scored only with a tagged detector: --backend-ref detector-v<N>"
+        )
+    if (out / f"{split}-{ref}.json").exists():
+        raise SystemExit(
+            f"{split}-{ref} is already scored; a changed detector is a new version with its own tag"
         )
 
 
@@ -632,7 +640,7 @@ def run(split: str, detector: Detector, dataset: Path, repeats: int | None) -> d
 
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    parser.add_argument("--split", choices=("tuning", "test"), required=True)
+    parser.add_argument("--split", choices=("tuning", "test", "field"), required=True)
     where = parser.add_mutually_exclusive_group()
     where.add_argument("--backend-ref", help="a backend commit, or a detector-v<N> tag (test split)")
     where.add_argument("--backend-path", type=Path, help="a local backend checkout (tuning only)")
@@ -650,7 +658,7 @@ def main(argv: list[str] | None = None) -> int:
         root, commit = fetch_detector(ref, config)
         detector = load_detector(root, ref, commit)
 
-    result = run(args.split, detector, DATASET, args.repeats)
+    result = run(args.split, detector, FIELD_DATASET if args.split == "field" else DATASET, args.repeats)
     command = "python -m scripts.score_detection " + " ".join(argv if argv is not None else sys.argv[1:])
     result["header"]["command"] = command
     result["header"]["research_commit"] = research_commit()
