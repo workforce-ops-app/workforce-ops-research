@@ -246,6 +246,7 @@ On every screen: no dialog, no page error, no CSP violation, and no injected ele
 | 6 | The final sqlmap run's `run.json` was overwritten by a helper script | rewritten by hand from `console.log`; its `note` says so | |
 | 7 | After its false PostgreSQL hit, sqlmap's `--batch` mode added PostgreSQL tests beyond `--risk 1` | payloads beyond the intended risk level (nothing could change data) | the script fix can prevent it |
 | 8 | Burp Community throttles Intruder | it could not reach the 20-a-minute limit; sent by hand instead | noted |
+| 9 | Burp Community keeps its HTTP history only in memory | the 2026-12-04 history (outside audit and the screens audit) was lost before it was saved with "Save items" | those tests rest on the results written down as each test ran; the 2026-12-03 inside history was saved and is in `20261203-burp-internal` |
 
 The machine crashed once during the first ZAP baseline, and a low-memory stop ended the shell running sqlmap (sqlmap itself finished). Tools were then run one at a time.
 
