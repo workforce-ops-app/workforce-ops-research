@@ -34,4 +34,10 @@ On Windows Git Bash, put `MSYS_NO_PATHCONV=1` in front of `docker` so the paths 
 
 1. No `\pending` markers left (`check_pages.py` prints 0).
 2. Each teammate has written a critique (summary, three strengths, three weaknesses) and its weaknesses are fixed.
-3. The PDF is named `Secure Workforce Operations ProjReport.pdf`, and each teammate submits their own copy.
+3. Once the last change is merged, tag the final commit `final-report` in all three repositories (the report cites this tag): in each checkout, on an up-to-date `main`, run `git tag final-report` and `git push origin final-report`.
+4. Build the PDF from that commit, then run `python scripts/package_submission.py`. It writes, in `dist/submission/`, the three files the assignment asks each of us to upload on Canvas by December 10 before midnight:
+   - `SecureWorkforceOperations_ProjReport.pdf`: the report (the assignment's `DescriptivePhrase_ProjReport` name, with the underscore);
+   - `SecureWorkforceOperations_LaTeXSource.zip`: the committed `report/` folder;
+   - `SecureWorkforceOperations_Artifacts.zip`: the committed files of this repository (datasets, scripts, results) and of the backend and frontend.
+
+   Only committed files at the tag go in, so no `.env` or local evidence can slip in. Each teammate submits their own copy.

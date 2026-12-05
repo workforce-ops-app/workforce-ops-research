@@ -29,7 +29,7 @@
 | F3 | **nginx shows its version** in every `Server` header and on its own error pages (`nginx/1.31.10`), telling an attacker which known bugs to look up. Fix: `server_tokens off;` | P1 | I5 | low | deployment (nginx) | ZAP baseline and API scans |
 | F4 | **No Cross-Origin-Opener-Policy or Cross-Origin-Resource-Policy headers.** COOP stops a page in another tab reaching into ours; CORP stops other sites embedding our files. (COEP is not needed: the app uses none of the features it protects) | P1 | I5, S4 (hardening) | low | deployment (nginx) | ZAP baseline |
 
-None reaches another company's data or acts without permission, so none needed a private advisory.
+None reaches another company's data or acts without permission, so none needed a private advisory. They are filed as public issues: F1 [workforce-ops-frontend#141](https://github.com/workforce-ops-app/workforce-ops-frontend/issues/141), F2 [workforce-ops-backend#239](https://github.com/workforce-ops-app/workforce-ops-backend/issues/239), F3 [workforce-ops-frontend#142](https://github.com/workforce-ops-app/workforce-ops-frontend/issues/142), F4 [workforce-ops-frontend#143](https://github.com/workforce-ops-app/workforce-ops-frontend/issues/143).
 
 ## Observations (not weaknesses)
 
