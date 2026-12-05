@@ -1,0 +1,10 @@
+# False alarms the secret scan (gitleaks) may skip, one fingerprint per line
+# (commit:file:rule:line). Add a line only after checking the match is not a secret.
+#
+# The untried-cases scripts (research #26): "A-long-unusual-passphrase-77" is a made-up
+# password sent only in requests the application refused (sign-up with a taken email,
+# redeeming an expired link), so it never became anyone's password.
+e495c7d9c66bbda180bd6e9ee6661afc04e17872:results/audit/20261205T022729Z-untried-cases/scripts/s7_retest.py:generic-api-key:48
+e495c7d9c66bbda180bd6e9ee6661afc04e17872:results/audit/20261205T022729Z-untried-cases/scripts/gap_tests.py:generic-api-key:1023
+e495c7d9c66bbda180bd6e9ee6661afc04e17872:results/audit/20261205T022729Z-untried-cases/scripts/gap_tests.py:generic-api-key:1038
+e495c7d9c66bbda180bd6e9ee6661afc04e17872:results/audit/20261205T022729Z-untried-cases/scripts/gap_tests.py:generic-api-key:1116
