@@ -8,8 +8,9 @@
 #
 # Output: results/audit/<UTC time>-zap-<mode>/ with ZAP's HTML, JSON, and Markdown reports
 # and run.json (start and end time, image, the commits scanned) for the detection field
-# set (research #8). Set BACKEND_DIR and FRONTEND_DIR to the checkouts that are running, so
-# run.json names their commits.
+# set (research #8). With RECORD=1 it also holds messages.jsonl, every request sent.
+# Set BACKEND_DIR and FRONTEND_DIR to the checkouts that are running, so run.json names
+# their commits.
 set -euo pipefail
 
 # The ZAP image, pinned by digest (zaproxy/zap-stable as of 2026-11-19), so every run uses
@@ -51,6 +52,15 @@ if [ -n "${ORIGIN:-}" ]; then
 -config replacer.full_list(0).replacement=$ORIGIN")
 fi
 
+# 2b. RECORD=1 keeps every request the scan sends, for the detection field set (#30):
+#     audit/zap_record_hook.py tags each active-scan request with its scan rule
+#     (X-ZAP-Scan-ID) and writes all of them to messages.jsonl in the results folder.
+#     The hook must sit in the mounted folder for ZAP to read it, so it is copied there.
+if [ -n "${RECORD:-}" ]; then
+  cp "$here/audit/zap_record_hook.py" "$out/hook.py"
+  extra+=(--hook=/zap/wrk/hook.py)
+fi
+
 # 3. Run. ZAP's exit code says whether it found warnings; the reports are what matter,
 #    so a non-zero code does not stop the script before run.json is written.
 set +e
@@ -72,6 +82,7 @@ cat > "$out/run.json" <<JSON
   "image": "$IMAGE",
   "target": "$target",
   "origin_header": "${ORIGIN:-}",
+  "recorded": "${RECORD:-}",
   "started": "$started",
   "finished": "$(date -u +%Y-%m-%dT%H:%M:%SZ)",
   "zap_exit_code": $code,

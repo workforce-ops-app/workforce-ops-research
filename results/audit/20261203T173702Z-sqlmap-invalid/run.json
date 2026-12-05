@@ -1,0 +1,10 @@
+{
+  "tool": "sqlmap",
+  "version": "[13:15:30] [ERROR] exit",
+  "target": "http://localhost:8080",
+  "sign_up_included": "",
+  "started": "2026-12-03T17:37:02Z",
+  "finished": "2026-12-03T20:15:30Z",
+  "backend_commit": "d22e23fab37f7fee48d4f285497c8f80ef9118ca",
+  "frontend_commit": "36e90f106d7b6723d02fe2899801c996e9a67e96"
+}

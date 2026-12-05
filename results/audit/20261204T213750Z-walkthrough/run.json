@@ -1,0 +1,9 @@
+{
+  "tool": "demo walk-through",
+  "target": "http://localhost:8080",
+  "date": "2026-12-04",
+  "refused": [
+    "approve: 403",
+    "add employee: 422"
+  ]
+}

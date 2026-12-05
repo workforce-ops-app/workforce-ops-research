@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<!-- Audit S4: a page on another origin tries to act as the signed-in user of
+     http://localhost:8080. Open it from disk (file://) in the browser where Ben is
+     signed in, then press each button. Every attempt must be refused or never reach
+     the app with Ben's cookie (SameSite=Strict keeps the cookie off cross-site requests,
+     and the Origin check refuses a foreign or missing Origin). Local test only. -->
+<html>
+<head><meta charset="utf-8"><title>Audit S4 forged request test</title></head>
+<body>
+  <h1>Audit S4: forged requests from another origin</h1>
+
+  <!-- 1. A plain HTML form: the oldest forged-request trick. The browser sends it as
+       form data, with Origin "null" from a file page. -->
+  <form method="POST" action="http://localhost:8080/api/time-off-requests">
+    <input type="hidden" name="first_day" value="2027-09-01">
+    <input type="hidden" name="last_day" value="2027-09-01">
+    <input type="hidden" name="reason" value="audit S4 forged form">
+    <button type="submit">1. Submit a hidden form</button>
+  </form>
+
+  <!-- 2. fetch() with the user's cookies and a JSON body. The browser adds its own
+       Origin header, which the page cannot change. -->
+  <button id="fetch">2. fetch() with credentials</button>
+  <pre id="out"></pre>
+  <script>
+    document.getElementById('fetch').onclick = async () => {
+      const out = document.getElementById('out');
+      try {
+        const r = await fetch('http://localhost:8080/api/time-off-requests', {
+          method: 'POST',
+          credentials: 'include',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ first_day: '2027-09-02', last_day: '2027-09-02', reason: 'audit S4 forged fetch' })
+        });
+        out.textContent = 'Status ' + r.status + ' (the page could read the answer)';
+      } catch (e) {
+        // A CORS refusal lands here: the request may still have been sent, so check
+        // Burp's HTTP history for what the server answered.
+        out.textContent = 'Blocked by the browser: ' + e;
+      }
+    };
+  </script>
+</body>
+</html>

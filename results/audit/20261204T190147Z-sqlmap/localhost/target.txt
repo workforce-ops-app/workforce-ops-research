@@ -1,0 +1,4 @@
+http://localhost:8080/api/password-links/redeem (POST)  # C:\Users\mtros\AppData\Local\Programs\Python\Python313\Scripts\sqlmap --batch --level 3 --risk 1 --delay 3 --flush-session --output-dir C:/Users/mtros/Programming/Workforce_Ops_App/workforce-ops-research/results/audit/20261204T190147Z-sqlmap --headers "Origin: http://localhost:8080
+Content-Type: application/json" --ignore-code 401 -t C:/Users/mtros/Programming/Workforce_Ops_App/workforce-ops-research/results/audit/20261204T190147Z-sqlmap/traffic-redeem.txt -u http://localhost:8080/api/password-links/redeem --method POST --data "{\"token\":\"not-a-real-token*\",\"new_password\":\"a long new password for this*\"}"
+
+{"token":"not-a-real-token*","new_password":"a long new password for this*"}

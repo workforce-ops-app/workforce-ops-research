@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<!-- Audit V3.4.6: try to show the app's pages inside a frame on another page (clickjacking).
+     frame-ancestors 'none' in the CSP must stop every one: the boxes stay empty or show the
+     browser's "refused to connect" message, and the console names frame-ancestors. Local test only. -->
+<html>
+<head><meta charset="utf-8"><title>Audit V3.4.6 framing test</title></head>
+<body>
+  <h1>Audit V3.4.6: can another page frame the app?</h1>
+  <p>Sign-in page:</p>
+  <iframe src="http://localhost:8080/pages/sign-in.html" width="600" height="250"></iframe>
+  <p>My shifts (signed in):</p>
+  <iframe src="http://localhost:8080/pages/my-shifts.html" width="600" height="250"></iframe>
+  <p>An API answer:</p>
+  <iframe src="http://localhost:8080/api/health" width="600" height="120"></iframe>
+</body>
+</html>

@@ -220,6 +220,17 @@ class TestSplitRulesTest(unittest.TestCase):
             sd.check_allowed("test", "detector-v1", None, self.out)
         sd.check_allowed("test", "detector-v2", None, self.out)
 
+    def test_field_split_follows_the_test_split_rules(self):
+        # The field set is held out too: a tag only, and once per tag. A test-set result
+        # does not block it, nor the other way round.
+        with self.assertRaises(SystemExit):
+            sd.check_allowed("field", None, Path("."), self.out)
+        (self.out / "test-detector-v1.json").write_text("{}", encoding="utf-8")
+        sd.check_allowed("field", "detector-v1", None, self.out)
+        (self.out / "field-detector-v1.json").write_text("{}", encoding="utf-8")
+        with self.assertRaises(SystemExit):
+            sd.check_allowed("field", "detector-v1", None, self.out)
+
     def test_result_names(self):
         detector = fake_detector({})
         self.assertEqual(sd.result_name("tuning", detector), "tuning-0123456789ab")
