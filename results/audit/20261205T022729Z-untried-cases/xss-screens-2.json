@@ -1,0 +1,48 @@
+[
+ {
+  "who": "ana",
+  "label": "shift details pop-up (bar clicked)",
+  "url": "/pages/schedule.html?department=01a24348-0a95-7a28-8911-a9776a84c295&week=2027-02-08",
+  "texts_shown": {
+   "<img src=x onerror=alert(1)>": true,
+   "\"><img src=x onerror=alert(2)> prep": true
+  },
+  "dialogs": [],
+  "page_errors": [],
+  "csp_violations": [],
+  "injected_elements": 0,
+  "note": "clicked the shift bar",
+  "screenshot": "screens/ana-shift-details-pop-up-bar-clicked-.png",
+  "pass": true
+ },
+ {
+  "who": "person",
+  "label": "my week shift opened",
+  "url": "/pages/my-shifts.html?week=2027-02-08",
+  "texts_shown": {
+   "\"><img src=x onerror=alert(2)> prep": true
+  },
+  "dialogs": [],
+  "page_errors": [],
+  "csp_violations": [],
+  "injected_elements": 0,
+  "note": "opened Tuesday's shift",
+  "screenshot": "screens/person-my-week-shift-opened.png",
+  "pass": true
+ },
+ {
+  "who": "marcus",
+  "label": "people details (home department)",
+  "url": "/pages/admin-people.html",
+  "texts_shown": {
+   "\"><svg onload=alert(1)> Audit dept": true
+  },
+  "dialogs": [],
+  "page_errors": [],
+  "csp_violations": [],
+  "injected_elements": 0,
+  "note": "opened Audit Dept Person",
+  "screenshot": "screens/marcus-people-details-home-department-.png",
+  "pass": true
+ }
+]

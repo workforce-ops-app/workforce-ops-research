@@ -1,8 +1,8 @@
 # Final audits: every test and its result
 
-**In short:** on 2026-12-03 and 2026-12-04 we attacked one local copy of the application from three sides: as an outsider with no account (P1), as a malicious employee (P2), and as a compromised manager or administrator (P3), then checked the screens against ASVS and typed attack text into every field. The scripted tools found no high or medium risk. Of the 103 rows of hand tests and screen checks below, 93 passed, and **four weaknesses were found, none high**: a forged `X-Forwarded-For` header is believed (medium), there is no limit on open time-off requests (low), and nginx shows its version and sends no cross-origin isolation headers (two lows). No test reached another company's data or let anyone act beyond their permissions.
+**In short:** on 2026-12-03 and 2026-12-04 we attacked one local copy of the application from three sides: as an outsider with no account (P1), as a malicious employee (P2), and as a compromised manager or administrator (P3), then checked the screens against ASVS and typed attack text into every field. The scripted tools found no high or medium risk. Of the 103 rows of hand tests and screen checks below, 93 passed, and **four weaknesses were found, none high**: a forged `X-Forwarded-For` header is believed (medium), there is no limit on open time-off requests (low), and nginx shows its version and sends no cross-origin isolation headers (two lows). No test reached another company's data or let anyone act beyond their permissions. On 2026-12-05 we also ran every case the checklists still marked "Not tried" (about 140 more checks, below): all held, with no new finding.
 
-- **Status:** testing finished 2026-12-04. Every result below is a **proposal for both teammates to agree on** before it goes into the checklists ([decision 0030](https://github.com/workforce-ops-app/.github/blob/main/docs/decisions/0030-security-study-method.md))
+- **Status:** testing finished 2026-12-04, and the untried cases on 2026-12-05. Both teammates accepted the untried cases' results on 2026-12-05; the rest go into the checklists through their review (backend #238, frontend #140) ([decision 0030](https://github.com/workforce-ops-app/.github/blob/main/docs/decisions/0030-security-study-method.md))
 - **Related:** #26 (this record), the checklists in the code repositories (backend `docs/security/audit-internal.md` and `audit-external.md`, frontend `docs/security/audit-final.md`), backend [threat model](https://github.com/workforce-ops-app/workforce-ops-backend/blob/main/docs/security/threat-model.md) (the row IDs below are its threat IDs)
 
 ## Scope
@@ -192,11 +192,45 @@ Inputs from [`audit/xss-inputs.txt`](../../audit/xss-inputs.txt). A field passes
 | Announcements: title, body | `<img src=x onerror=alert(1)>`; `**bold** <script>alert(1)</script> "><svg onload=alert(1)> [x](javascript:alert(1))` | Announcements | **Pass** (only bold rendered) |
 | Address bar | `?week=<script>alert(1)</script>`, `?department="><svg onload=alert(1)>`, `?week=__proto__`, `#token=<img src=x onerror=alert(1)>` | the pages that read them | **Pass** (ignored or a plain error) |
 
+## The untried cases (2026-12-05)
+
+After the walk-through, both teammates asked for every case the checklists still marked "Not tried" to be tested. They ran on the same local copy: backend `f98eaa0` (the application code of `d22e23f`; only the demo seed differs) and frontend `6021e17` (`36e90f1` plus frontend #136 to #138, which changed the People screen and the time-off list). The data had changed since the audit (rehearsals and the walk-through). Scripts, answers, and screenshots: [`20261205T022729Z-untried-cases`](20261205T022729Z-untried-cases/README.md).
+
+| Row | What we tried | Result |
+|---|---|---|
+| Endpoints: roles, permissions, owners, security events, audit verify | Ben, Felix and Ana read each | 403 each. **Pass** |
+| Endpoints: a person's roles and reporting lines | each reads their own, then another person's | own 200; Ben on Cara, Felix on Diego, Ana on Priya and Diego 403; Felix on Cara 200 (he is directly above her, so in his scope). **Pass** |
+| Endpoints: approval requests | Ben, Felix and Ana list "mine" and "to review" | 0 items that do not involve them. **Pass** |
+| Endpoints: departments and teams lists | the three read `/departments`, `/departments/mine`, `/teams` | 200, no Summit ID in any answer. **Pass** |
+| Endpoints: department settings | Ben and Felix read and change the Kitchen's; Ana reads it | 403, 403; Ana 200. **Pass** |
+| Endpoints: department and team changes | the three create, rename, archive, add and remove members (on a department and team made to be targets) | 403 each, nothing changed. **Pass** |
+| Endpoints: cancelling an approval request | Marcus's waiting grant cancelled by Ben, Priya (its subject), Olivia (its reviewer), Sofia | 404, 403, 403, 404. **Pass**; Sofia's 404 is **Expected** (`authorization.md`: 404 for anyone not involved) |
+| P3 I2, I10 | Priya reads a Kitchen request collecting offers and one waiting for review; lists Ben's requests | 403, 403; no items. **Pass** |
+| P3 E3 | Sofia removes Marcus's Administrator role; Ana edits, deactivates, signs out, and makes a reset link for Diego | 403 each. **Pass** |
+| P3 E9 | Marcus edits the Owner role | 409 "The Owner role cannot be changed". **Expected** (`authorization.md`: the Owner role answers 409 to every change) |
+| P3 E2 | Ana creates a role granting `user.manage`; assigns Administrator to Ben | 403, 403. **Pass** |
+| P3 Concurrency | the same role assignment, and the same new owner, sent twice at once from two sessions | 201 and 409, one row; 200 and 409 "already an owner", two owners. **Pass** |
+| P3 R2 | Marcus ends a reporting line | every earlier audit entry unchanged (IDs, actions, targets, signatures); the chain verifies (494 entries). **Pass** |
+| P3 E12 | two approvals required (set for this test only): Felix approves choosing Cara's cover, then Ana approves choosing nothing | the shift opens and does not go to Cara: only the settling approval's choices apply. **Pass** |
+| P2 T2 | a password change with an extra field; an offer naming another coworker as its sender | 422, 422. **Pass** |
+| P2 T8 | Ben offers on his own request; Cara offers after a request went up; approving with an offer that a new shift made unworkable | 409, 409 "offers are closed", 409 naming the clash, shift unchanged. **Pass** |
+| P2 I10 | Diego (who could work none of its shifts) answers and reads a Kitchen request | 404 on the offer endpoints, 403 on the request. **Pass** |
+| P2 E5 | Ella (no manager) asks for time off; approves it herself | it waits for the owner (Olivia); 403. **Pass** |
+| P1 S1 | common passwords on set-password: three short ones, and a 15-character one from the application's blocklist | 422 (length rule), 422 "too common". **Pass** |
+| P1 S5 | an expired setup link | 400. **Pass** |
+| P1 S7 | 19 sign-ins, 1 sign-up, then a sign-in, inside one clock minute | 401 x 19, 409, then 429: sign-ups count toward the 20 a minute. **Pass** (the first try crossed a minute boundary, so it was rerun) |
+| P1 D6 | refused sign-ups (a taken email, attack text as the email) | companies, users, departments, and role assignments unchanged. **Pass** |
+| P1 T3 | the versions of every ID in the answers | all 78 are UUIDv7. **Pass** |
+| Screens: email fields | attack text as the email at sign-up and Add a person | 422 both: it cannot be stored or shown. **Pass** |
+| Screens: department name | `"><svg onload=alert(1)>` as a department's name | as typed on Departments and teams, the department picker, a person's home department, and Give a role. **Pass** |
+| Screens: the shift's Role field | `"><img src=x onerror=alert(2)>` as the Role | as typed in the shift pop-up and an opened shift on My week (the week's bar shows only the name and time). **Pass** |
+| Screens: a person's name | `<img src=x onerror=alert(1)>` as a name | as typed on the week's card and pop-up, Review time off, and Approvals. **Pass** |
+
+On every screen: no dialog, no page error, no CSP violation, and no injected element.
+
 ## Not tried, and why
 
-- An expired link (links last 48 hours) and another company's link: both reach the same 400 path as a changed token (backend `authentication.md`).
-- Choices sent with an approval that does not settle the request: needs a request with two reviewers set up for it.
-- Races on a role change or an owner change: only the approval race was run, from one session in two tabs.
+- Another company's setup link: redeeming involves no company (the token alone decides whose password it sets), so **N/A**.
 - Which address the per-address limit counts under a forged header (F1): settled by reading the code rather than by a bypass test.
 - P4 (platform staff with server or database access): covered by design reviews and the midterm audit, not attacked.
 
@@ -218,3 +252,5 @@ The machine crashed once during the first ZAP baseline, and a low-memory stop en
 ## Test data left in the local copy
 
 Created by the tests, to archive or remove: a person "Test Person" whose name is an XSS string; a Kitchen team and two roles named with XSS strings and `__proto__`; a junk company from the sign-up test (owner `audit.xss@example.net`); an event and a note on Ben's Friday shift; Ben's 20 open requests from D7 and his attack-text requests; the "audit E5" and "audit concurrency" requests (approved); an archived "Audit R2 role" and a deactivated "Audit R2 person"; Priya's "FOH only: audit I9" announcement and Ana's attack-text announcement.
+
+The untried cases left only inactive records: deactivated people "Audit Link Person", "Audit Link Person 2", "Audit Dept Person", and one named `<img src=x onerror=alert(1)>`; archived departments "Audit target department" and `"><svg onload=alert(1)> Audit dept` and team "Audit target team"; and cancelled requests, shifts, and approvals marked "audit". The local copy is reseeded before the presentation.

@@ -1,0 +1,13 @@
+{
+ "name": "<img src=x onerror=alert(1)>",
+ "dept_name": "\"><svg onload=alert(1)> Audit dept",
+ "role_text": "\"><img src=x onerror=alert(2)> prep",
+ "dept": "01a2440a-dd4a-7d75-9791-53218dacbbc0",
+ "dept_person": "01a2440b-9d77-782c-89ab-b852de8522f8",
+ "person": "01a2440b-a5f6-72c3-8ad8-bd22c7eb7c10",
+ "shift": "01a2440b-bf84-7a9d-9881-82a7516aac6d",
+ "time_off": "01a2440c-421d-7f72-b583-feb8a5988956",
+ "approval": "01a2440c-604a-7acb-9d85-95b48281b177",
+ "kitchen": "01a24348-0a95-7a28-8911-a9776a84c295",
+ "week": "2027-02-08"
+}

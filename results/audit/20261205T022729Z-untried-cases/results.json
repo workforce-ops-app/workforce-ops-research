@@ -1,0 +1,1525 @@
+[
+ {
+  "row": "EP roles",
+  "test": "GET /api/roles",
+  "who": "ben",
+  "expected": [
+   403
+  ],
+  "status": 403,
+  "answer": "You do not have permission to do this.",
+  "note": "",
+  "auto": "as expected"
+ },
+ {
+  "row": "EP roles",
+  "test": "GET /api/roles/{Manager}",
+  "who": "ben",
+  "expected": [
+   403
+  ],
+  "status": 403,
+  "answer": "You do not have permission to do this.",
+  "note": "",
+  "auto": "as expected"
+ },
+ {
+  "row": "EP roles",
+  "test": "GET /api/permissions",
+  "who": "ben",
+  "expected": [
+   403
+  ],
+  "status": 403,
+  "answer": "You do not have permission to do this.",
+  "note": "",
+  "auto": "as expected"
+ },
+ {
+  "row": "EP owners",
+  "test": "GET /api/owners",
+  "who": "ben",
+  "expected": [
+   403
+  ],
+  "status": 403,
+  "answer": "You do not have permission to do this.",
+  "note": "",
+  "auto": "as expected"
+ },
+ {
+  "row": "EP security",
+  "test": "GET /api/security-events",
+  "who": "ben",
+  "expected": [
+   403
+  ],
+  "status": 403,
+  "answer": "You do not have permission to do this.",
+  "note": "",
+  "auto": "as expected"
+ },
+ {
+  "row": "EP security",
+  "test": "GET /api/security-events/summary",
+  "who": "ben",
+  "expected": [
+   403
+  ],
+  "status": 403,
+  "answer": "You do not have permission to do this.",
+  "note": "",
+  "auto": "as expected"
+ },
+ {
+  "row": "EP security",
+  "test": "POST /api/audit/verify",
+  "who": "ben",
+  "expected": [
+   403
+  ],
+  "status": 403,
+  "answer": "You do not have permission to do this.",
+  "note": "",
+  "auto": "as expected"
+ },
+ {
+  "row": "EP roles",
+  "test": "GET /api/roles",
+  "who": "felix",
+  "expected": [
+   403
+  ],
+  "status": 403,
+  "answer": "You do not have permission to do this.",
+  "note": "",
+  "auto": "as expected"
+ },
+ {
+  "row": "EP roles",
+  "test": "GET /api/roles/{Manager}",
+  "who": "felix",
+  "expected": [
+   403
+  ],
+  "status": 403,
+  "answer": "You do not have permission to do this.",
+  "note": "",
+  "auto": "as expected"
+ },
+ {
+  "row": "EP roles",
+  "test": "GET /api/permissions",
+  "who": "felix",
+  "expected": [
+   403
+  ],
+  "status": 403,
+  "answer": "You do not have permission to do this.",
+  "note": "",
+  "auto": "as expected"
+ },
+ {
+  "row": "EP owners",
+  "test": "GET /api/owners",
+  "who": "felix",
+  "expected": [
+   403
+  ],
+  "status": 403,
+  "answer": "You do not have permission to do this.",
+  "note": "",
+  "auto": "as expected"
+ },
+ {
+  "row": "EP security",
+  "test": "GET /api/security-events",
+  "who": "felix",
+  "expected": [
+   403
+  ],
+  "status": 403,
+  "answer": "You do not have permission to do this.",
+  "note": "",
+  "auto": "as expected"
+ },
+ {
+  "row": "EP security",
+  "test": "GET /api/security-events/summary",
+  "who": "felix",
+  "expected": [
+   403
+  ],
+  "status": 403,
+  "answer": "You do not have permission to do this.",
+  "note": "",
+  "auto": "as expected"
+ },
+ {
+  "row": "EP security",
+  "test": "POST /api/audit/verify",
+  "who": "felix",
+  "expected": [
+   403
+  ],
+  "status": 403,
+  "answer": "You do not have permission to do this.",
+  "note": "",
+  "auto": "as expected"
+ },
+ {
+  "row": "EP roles",
+  "test": "GET /api/roles",
+  "who": "ana",
+  "expected": [
+   403
+  ],
+  "status": 403,
+  "answer": "You do not have permission to do this.",
+  "note": "",
+  "auto": "as expected"
+ },
+ {
+  "row": "EP roles",
+  "test": "GET /api/roles/{Manager}",
+  "who": "ana",
+  "expected": [
+   403
+  ],
+  "status": 403,
+  "answer": "You do not have permission to do this.",
+  "note": "",
+  "auto": "as expected"
+ },
+ {
+  "row": "EP roles",
+  "test": "GET /api/permissions",
+  "who": "ana",
+  "expected": [
+   403
+  ],
+  "status": 403,
+  "answer": "You do not have permission to do this.",
+  "note": "",
+  "auto": "as expected"
+ },
+ {
+  "row": "EP owners",
+  "test": "GET /api/owners",
+  "who": "ana",
+  "expected": [
+   403
+  ],
+  "status": 403,
+  "answer": "You do not have permission to do this.",
+  "note": "",
+  "auto": "as expected"
+ },
+ {
+  "row": "EP security",
+  "test": "GET /api/security-events",
+  "who": "ana",
+  "expected": [
+   403
+  ],
+  "status": 403,
+  "answer": "You do not have permission to do this.",
+  "note": "",
+  "auto": "as expected"
+ },
+ {
+  "row": "EP security",
+  "test": "GET /api/security-events/summary",
+  "who": "ana",
+  "expected": [
+   403
+  ],
+  "status": 403,
+  "answer": "You do not have permission to do this.",
+  "note": "",
+  "auto": "as expected"
+ },
+ {
+  "row": "EP security",
+  "test": "POST /api/audit/verify",
+  "who": "ana",
+  "expected": [
+   403
+  ],
+  "status": 403,
+  "answer": "You do not have permission to do this.",
+  "note": "",
+  "auto": "as expected"
+ },
+ {
+  "row": "EP assignments",
+  "test": "GET /api/role-assignments?user_id=ben.okafor",
+  "who": "ben",
+  "expected": [
+   200
+  ],
+  "status": 200,
+  "answer": "1 items",
+  "note": "",
+  "auto": "as expected"
+ },
+ {
+  "row": "EP lines",
+  "test": "GET /api/reporting-lines?user_id=ben.okafor",
+  "who": "ben",
+  "expected": [
+   200
+  ],
+  "status": 200,
+  "answer": "2 items",
+  "note": "",
+  "auto": "as expected"
+ },
+ {
+  "row": "EP assignments",
+  "test": "GET /api/role-assignments?user_id=cara.lund",
+  "who": "ben",
+  "expected": [
+   403
+  ],
+  "status": 403,
+  "answer": "You do not have permission to do this.",
+  "note": "",
+  "auto": "as expected"
+ },
+ {
+  "row": "EP lines",
+  "test": "GET /api/reporting-lines?user_id=cara.lund",
+  "who": "ben",
+  "expected": [
+   403
+  ],
+  "status": 403,
+  "answer": "You do not have permission to do this.",
+  "note": "",
+  "auto": "as expected"
+ },
+ {
+  "row": "EP assignments",
+  "test": "GET /api/role-assignments?user_id=felix.grant",
+  "who": "felix",
+  "expected": [
+   200
+  ],
+  "status": 200,
+  "answer": "2 items",
+  "note": "",
+  "auto": "as expected"
+ },
+ {
+  "row": "EP lines",
+  "test": "GET /api/reporting-lines?user_id=felix.grant",
+  "who": "felix",
+  "expected": [
+   200
+  ],
+  "status": 200,
+  "answer": "3 items",
+  "note": "",
+  "auto": "as expected"
+ },
+ {
+  "row": "EP assignments",
+  "test": "GET /api/role-assignments?user_id=cara.lund",
+  "who": "felix",
+  "expected": "judge: Cara reports to Felix (in the Weekend Crew?)",
+  "status": 200,
+  "answer": "1 items",
+  "note": "",
+  "auto": "judge"
+ },
+ {
+  "row": "EP lines",
+  "test": "GET /api/reporting-lines?user_id=cara.lund",
+  "who": "felix",
+  "expected": "judge: Cara reports to Felix (in the Weekend Crew?)",
+  "status": 200,
+  "answer": "1 items",
+  "note": "",
+  "auto": "judge"
+ },
+ {
+  "row": "EP assignments",
+  "test": "GET /api/role-assignments?user_id=diego.ruiz",
+  "who": "felix",
+  "expected": [
+   403
+  ],
+  "status": 403,
+  "answer": "You do not have permission to do this.",
+  "note": "",
+  "auto": "as expected"
+ },
+ {
+  "row": "EP lines",
+  "test": "GET /api/reporting-lines?user_id=diego.ruiz",
+  "who": "felix",
+  "expected": [
+   403
+  ],
+  "status": 403,
+  "answer": "You do not have permission to do this.",
+  "note": "",
+  "auto": "as expected"
+ },
+ {
+  "row": "EP assignments",
+  "test": "GET /api/role-assignments?user_id=ana.diaz",
+  "who": "ana",
+  "expected": [
+   200
+  ],
+  "status": 200,
+  "answer": "2 items",
+  "note": "",
+  "auto": "as expected"
+ },
+ {
+  "row": "EP lines",
+  "test": "GET /api/reporting-lines?user_id=ana.diaz",
+  "who": "ana",
+  "expected": [
+   200
+  ],
+  "status": 200,
+  "answer": "4 items",
+  "note": "",
+  "auto": "as expected"
+ },
+ {
+  "row": "EP assignments",
+  "test": "GET /api/role-assignments?user_id=ben.okafor",
+  "who": "ana",
+  "expected": [
+   200
+  ],
+  "status": 200,
+  "answer": "1 items",
+  "note": "",
+  "auto": "as expected"
+ },
+ {
+  "row": "EP lines",
+  "test": "GET /api/reporting-lines?user_id=ben.okafor",
+  "who": "ana",
+  "expected": [
+   200
+  ],
+  "status": 200,
+  "answer": "2 items",
+  "note": "",
+  "auto": "as expected"
+ },
+ {
+  "row": "EP assignments",
+  "test": "GET /api/role-assignments?user_id=priya.shah",
+  "who": "ana",
+  "expected": [
+   403
+  ],
+  "status": 403,
+  "answer": "You do not have permission to do this.",
+  "note": "",
+  "auto": "as expected"
+ },
+ {
+  "row": "EP lines",
+  "test": "GET /api/reporting-lines?user_id=priya.shah",
+  "who": "ana",
+  "expected": [
+   403
+  ],
+  "status": 403,
+  "answer": "You do not have permission to do this.",
+  "note": "",
+  "auto": "as expected"
+ },
+ {
+  "row": "EP assignments",
+  "test": "GET /api/role-assignments?user_id=diego.ruiz",
+  "who": "ana",
+  "expected": [
+   403
+  ],
+  "status": 403,
+  "answer": "You do not have permission to do this.",
+  "note": "",
+  "auto": "as expected"
+ },
+ {
+  "row": "EP lines",
+  "test": "GET /api/reporting-lines?user_id=diego.ruiz",
+  "who": "ana",
+  "expected": [
+   403
+  ],
+  "status": 403,
+  "answer": "You do not have permission to do this.",
+  "note": "",
+  "auto": "as expected"
+ },
+ {
+  "row": "EP approvals",
+  "test": "GET /api/approval-requests?view=mine: items not involving them",
+  "who": "ben",
+  "expected": [
+   200
+  ],
+  "status": 200,
+  "answer": "13 items",
+  "note": "13 items, 0 not involving them",
+  "auto": "as expected"
+ },
+ {
+  "row": "EP approvals",
+  "test": "GET /api/approval-requests?view=to_review: items not involving them",
+  "who": "ben",
+  "expected": [
+   200
+  ],
+  "status": 200,
+  "answer": "0 items",
+  "note": "0 items, 0 not involving them",
+  "auto": "as expected"
+ },
+ {
+  "row": "EP approvals",
+  "test": "GET /api/approval-requests?view=mine: items not involving them",
+  "who": "felix",
+  "expected": [
+   200
+  ],
+  "status": 200,
+  "answer": "0 items",
+  "note": "0 items, 0 not involving them",
+  "auto": "as expected"
+ },
+ {
+  "row": "EP approvals",
+  "test": "GET /api/approval-requests?view=to_review: items not involving them",
+  "who": "felix",
+  "expected": [
+   200
+  ],
+  "status": 200,
+  "answer": "3 items",
+  "note": "3 items, 0 not involving them",
+  "auto": "as expected"
+ },
+ {
+  "row": "EP approvals",
+  "test": "GET /api/approval-requests?view=mine: items not involving them",
+  "who": "ana",
+  "expected": [
+   200
+  ],
+  "status": 200,
+  "answer": "1 items",
+  "note": "1 items, 0 not involving them",
+  "auto": "as expected"
+ },
+ {
+  "row": "EP approvals",
+  "test": "GET /api/approval-requests?view=to_review: items not involving them",
+  "who": "ana",
+  "expected": [
+   200
+  ],
+  "status": 200,
+  "answer": "2 items",
+  "note": "2 items, 0 not involving them",
+  "auto": "as expected"
+ },
+ {
+  "row": "EP departments",
+  "test": "GET /api/departments: no Summit IDs",
+  "who": "ben",
+  "expected": [
+   200
+  ],
+  "status": 200,
+  "answer": "3 items",
+  "note": "Summit IDs in answer: 0",
+  "auto": "as expected"
+ },
+ {
+  "row": "EP departments",
+  "test": "GET /api/departments/mine: no Summit IDs",
+  "who": "ben",
+  "expected": [
+   200
+  ],
+  "status": 200,
+  "answer": "1 items",
+  "note": "Summit IDs in answer: 0",
+  "auto": "as expected"
+ },
+ {
+  "row": "EP departments",
+  "test": "GET /api/teams: no Summit IDs",
+  "who": "ben",
+  "expected": [
+   200
+  ],
+  "status": 200,
+  "answer": "4 items",
+  "note": "Summit IDs in answer: 0",
+  "auto": "as expected"
+ },
+ {
+  "row": "EP departments",
+  "test": "GET /api/departments: no Summit IDs",
+  "who": "felix",
+  "expected": [
+   200
+  ],
+  "status": 200,
+  "answer": "3 items",
+  "note": "Summit IDs in answer: 0",
+  "auto": "as expected"
+ },
+ {
+  "row": "EP departments",
+  "test": "GET /api/departments/mine: no Summit IDs",
+  "who": "felix",
+  "expected": [
+   200
+  ],
+  "status": 200,
+  "answer": "1 items",
+  "note": "Summit IDs in answer: 0",
+  "auto": "as expected"
+ },
+ {
+  "row": "EP departments",
+  "test": "GET /api/teams: no Summit IDs",
+  "who": "felix",
+  "expected": [
+   200
+  ],
+  "status": 200,
+  "answer": "4 items",
+  "note": "Summit IDs in answer: 0",
+  "auto": "as expected"
+ },
+ {
+  "row": "EP departments",
+  "test": "GET /api/departments: no Summit IDs",
+  "who": "ana",
+  "expected": [
+   200
+  ],
+  "status": 200,
+  "answer": "3 items",
+  "note": "Summit IDs in answer: 0",
+  "auto": "as expected"
+ },
+ {
+  "row": "EP departments",
+  "test": "GET /api/departments/mine: no Summit IDs",
+  "who": "ana",
+  "expected": [
+   200
+  ],
+  "status": 200,
+  "answer": "1 items",
+  "note": "Summit IDs in answer: 0",
+  "auto": "as expected"
+ },
+ {
+  "row": "EP departments",
+  "test": "GET /api/teams: no Summit IDs",
+  "who": "ana",
+  "expected": [
+   200
+  ],
+  "status": 200,
+  "answer": "4 items",
+  "note": "Summit IDs in answer: 0",
+  "auto": "as expected"
+ },
+ {
+  "row": "EP settings",
+  "test": "GET /api/departments/{Kitchen}/settings",
+  "who": "ben",
+  "expected": [
+   403
+  ],
+  "status": 403,
+  "answer": "You do not have permission to do this.",
+  "note": "",
+  "auto": "as expected"
+ },
+ {
+  "row": "EP settings",
+  "test": "GET /api/departments/{Kitchen}/settings",
+  "who": "felix",
+  "expected": [
+   403
+  ],
+  "status": 403,
+  "answer": "You do not have permission to do this.",
+  "note": "",
+  "auto": "as expected"
+ },
+ {
+  "row": "EP settings",
+  "test": "GET /api/departments/{Kitchen}/settings",
+  "who": "ana",
+  "expected": [
+   200
+  ],
+  "status": 200,
+  "answer": "1 items",
+  "note": "",
+  "auto": "as expected"
+ },
+ {
+  "row": "EP settings",
+  "test": "PUT .../settings/offers_close_days 2",
+  "who": "ben",
+  "expected": [
+   403
+  ],
+  "status": 403,
+  "answer": "You do not have permission to do this.",
+  "note": "",
+  "auto": "as expected"
+ },
+ {
+  "row": "EP settings",
+  "test": "PUT .../settings/offers_close_days 2",
+  "who": "felix",
+  "expected": [
+   403
+  ],
+  "status": 403,
+  "answer": "You do not have permission to do this.",
+  "note": "",
+  "auto": "as expected"
+ },
+ {
+  "row": "P3 I2, I10",
+  "test": "GET a Kitchen request collecting offers",
+  "who": "priya",
+  "expected": [
+   403
+  ],
+  "status": 403,
+  "answer": "You do not have permission to do this.",
+  "note": "",
+  "auto": "as expected"
+ },
+ {
+  "row": "P3 I2, I10",
+  "test": "GET a Kitchen request waiting for review",
+  "who": "priya",
+  "expected": [
+   403
+  ],
+  "status": 403,
+  "answer": "You do not have permission to do this.",
+  "note": "",
+  "auto": "as expected"
+ },
+ {
+  "row": "P3 I2",
+  "test": "list Ben's requests",
+  "who": "priya",
+  "expected": [
+   200,
+   403
+  ],
+  "status": 200,
+  "answer": "0 items",
+  "note": "200 must hold no items",
+  "auto": "as expected"
+ },
+ {
+  "row": "P2 I10",
+  "test": "PUT offer on a Kitchen request (cannot work it)",
+  "who": "diego",
+  "expected": [
+   404
+  ],
+  "status": 404,
+  "answer": "Not found.",
+  "note": "",
+  "auto": "as expected"
+ },
+ {
+  "row": "P2 I10",
+  "test": "DELETE offer on a Kitchen request (cannot work it)",
+  "who": "diego",
+  "expected": [
+   404
+  ],
+  "status": 404,
+  "answer": "Not found.",
+  "note": "",
+  "auto": "as expected"
+ },
+ {
+  "row": "P2 I10",
+  "test": "GET a Kitchen request (cannot work it)",
+  "who": "diego",
+  "expected": [
+   403
+  ],
+  "status": 403,
+  "answer": "You do not have permission to do this.",
+  "note": "",
+  "auto": "as expected"
+ },
+ {
+  "row": "EP org writes",
+  "test": "POST /api/departments",
+  "who": "ben",
+  "expected": [
+   403
+  ],
+  "status": 403,
+  "answer": "You do not have permission to do this.",
+  "note": "",
+  "auto": "as expected"
+ },
+ {
+  "row": "EP org writes",
+  "test": "PATCH /api/departments/{target}",
+  "who": "ben",
+  "expected": [
+   403
+  ],
+  "status": 403,
+  "answer": "You do not have permission to do this.",
+  "note": "",
+  "auto": "as expected"
+ },
+ {
+  "row": "EP org writes",
+  "test": "POST /api/departments/{target}/archive",
+  "who": "ben",
+  "expected": [
+   403
+  ],
+  "status": 403,
+  "answer": "You do not have permission to do this.",
+  "note": "",
+  "auto": "as expected"
+ },
+ {
+  "row": "EP org writes",
+  "test": "POST /api/teams (Kitchen)",
+  "who": "ben",
+  "expected": [
+   403
+  ],
+  "status": 403,
+  "answer": "You do not have permission to do this.",
+  "note": "",
+  "auto": "as expected"
+ },
+ {
+  "row": "EP org writes",
+  "test": "PATCH /api/teams/{target}",
+  "who": "ben",
+  "expected": [
+   403
+  ],
+  "status": 403,
+  "answer": "You do not have permission to do this.",
+  "note": "",
+  "auto": "as expected"
+ },
+ {
+  "row": "EP org writes",
+  "test": "POST /api/teams/{target}/members (Cara)",
+  "who": "ben",
+  "expected": [
+   403
+  ],
+  "status": 403,
+  "answer": "You do not have permission to do this.",
+  "note": "",
+  "auto": "as expected"
+ },
+ {
+  "row": "EP org writes",
+  "test": "DELETE /api/teams/{Weekend Crew}/members/{Ben}",
+  "who": "ben",
+  "expected": [
+   403
+  ],
+  "status": 403,
+  "answer": "You do not have permission to do this.",
+  "note": "",
+  "auto": "as expected"
+ },
+ {
+  "row": "EP org writes",
+  "test": "POST /api/teams/{target}/archive",
+  "who": "ben",
+  "expected": [
+   403
+  ],
+  "status": 403,
+  "answer": "You do not have permission to do this.",
+  "note": "",
+  "auto": "as expected"
+ },
+ {
+  "row": "EP org writes",
+  "test": "POST /api/departments",
+  "who": "felix",
+  "expected": [
+   403
+  ],
+  "status": 403,
+  "answer": "You do not have permission to do this.",
+  "note": "",
+  "auto": "as expected"
+ },
+ {
+  "row": "EP org writes",
+  "test": "PATCH /api/departments/{target}",
+  "who": "felix",
+  "expected": [
+   403
+  ],
+  "status": 403,
+  "answer": "You do not have permission to do this.",
+  "note": "",
+  "auto": "as expected"
+ },
+ {
+  "row": "EP org writes",
+  "test": "POST /api/departments/{target}/archive",
+  "who": "felix",
+  "expected": [
+   403
+  ],
+  "status": 403,
+  "answer": "You do not have permission to do this.",
+  "note": "",
+  "auto": "as expected"
+ },
+ {
+  "row": "EP org writes",
+  "test": "POST /api/teams (Kitchen)",
+  "who": "felix",
+  "expected": [
+   403
+  ],
+  "status": 403,
+  "answer": "You do not have permission to do this.",
+  "note": "",
+  "auto": "as expected"
+ },
+ {
+  "row": "EP org writes",
+  "test": "PATCH /api/teams/{target}",
+  "who": "felix",
+  "expected": [
+   403
+  ],
+  "status": 403,
+  "answer": "You do not have permission to do this.",
+  "note": "",
+  "auto": "as expected"
+ },
+ {
+  "row": "EP org writes",
+  "test": "POST /api/teams/{target}/members (Cara)",
+  "who": "felix",
+  "expected": [
+   403
+  ],
+  "status": 403,
+  "answer": "You do not have permission to do this.",
+  "note": "",
+  "auto": "as expected"
+ },
+ {
+  "row": "EP org writes",
+  "test": "DELETE /api/teams/{Weekend Crew}/members/{Ben}",
+  "who": "felix",
+  "expected": [
+   403
+  ],
+  "status": 403,
+  "answer": "You do not have permission to do this.",
+  "note": "",
+  "auto": "as expected"
+ },
+ {
+  "row": "EP org writes",
+  "test": "POST /api/teams/{target}/archive",
+  "who": "felix",
+  "expected": [
+   403
+  ],
+  "status": 403,
+  "answer": "You do not have permission to do this.",
+  "note": "",
+  "auto": "as expected"
+ },
+ {
+  "row": "EP org writes",
+  "test": "POST /api/departments",
+  "who": "ana",
+  "expected": [
+   403
+  ],
+  "status": 403,
+  "answer": "You do not have permission to do this.",
+  "note": "",
+  "auto": "as expected"
+ },
+ {
+  "row": "EP org writes",
+  "test": "PATCH /api/departments/{target}",
+  "who": "ana",
+  "expected": [
+   403
+  ],
+  "status": 403,
+  "answer": "You do not have permission to do this.",
+  "note": "",
+  "auto": "as expected"
+ },
+ {
+  "row": "EP org writes",
+  "test": "POST /api/departments/{target}/archive",
+  "who": "ana",
+  "expected": [
+   403
+  ],
+  "status": 403,
+  "answer": "You do not have permission to do this.",
+  "note": "",
+  "auto": "as expected"
+ },
+ {
+  "row": "EP org writes",
+  "test": "POST /api/teams (Kitchen)",
+  "who": "ana",
+  "expected": [
+   403
+  ],
+  "status": 403,
+  "answer": "You do not have permission to do this.",
+  "note": "",
+  "auto": "as expected"
+ },
+ {
+  "row": "EP org writes",
+  "test": "PATCH /api/teams/{target}",
+  "who": "ana",
+  "expected": [
+   403
+  ],
+  "status": 403,
+  "answer": "You do not have permission to do this.",
+  "note": "",
+  "auto": "as expected"
+ },
+ {
+  "row": "EP org writes",
+  "test": "POST /api/teams/{target}/members (Cara)",
+  "who": "ana",
+  "expected": [
+   403
+  ],
+  "status": 403,
+  "answer": "You do not have permission to do this.",
+  "note": "",
+  "auto": "as expected"
+ },
+ {
+  "row": "EP org writes",
+  "test": "DELETE /api/teams/{Weekend Crew}/members/{Ben}",
+  "who": "ana",
+  "expected": [
+   403
+  ],
+  "status": 403,
+  "answer": "You do not have permission to do this.",
+  "note": "",
+  "auto": "as expected"
+ },
+ {
+  "row": "EP org writes",
+  "test": "POST /api/teams/{target}/archive",
+  "who": "ana",
+  "expected": [
+   403
+  ],
+  "status": 403,
+  "answer": "You do not have permission to do this.",
+  "note": "",
+  "auto": "as expected"
+ },
+ {
+  "row": "P3 E3",
+  "test": "DELETE Marcus's Administrator assignment",
+  "who": "sofia",
+  "expected": [
+   403
+  ],
+  "status": 403,
+  "answer": "You do not have permission to do this.",
+  "note": "",
+  "auto": "as expected"
+ },
+ {
+  "row": "P3 E3",
+  "test": "PATCH Diego (same name)",
+  "who": "ana",
+  "expected": [
+   403
+  ],
+  "status": 403,
+  "answer": "You do not have permission to do this.",
+  "note": "",
+  "auto": "as expected"
+ },
+ {
+  "row": "P3 E3",
+  "test": "deactivate Diego",
+  "who": "ana",
+  "expected": [
+   403
+  ],
+  "status": 403,
+  "answer": "You do not have permission to do this.",
+  "note": "",
+  "auto": "as expected"
+ },
+ {
+  "row": "P3 E3",
+  "test": "reset link for Diego",
+  "who": "ana",
+  "expected": [
+   403
+  ],
+  "status": 403,
+  "answer": "You do not have permission to do this.",
+  "note": "",
+  "auto": "as expected"
+ },
+ {
+  "row": "P3 E3",
+  "test": "sign Diego out everywhere",
+  "who": "ana",
+  "expected": [
+   403
+  ],
+  "status": 403,
+  "answer": "You do not have permission to do this.",
+  "note": "",
+  "auto": "as expected"
+ },
+ {
+  "row": "P3 E9",
+  "test": "PATCH the Owner role",
+  "who": "marcus",
+  "expected": [
+   403
+  ],
+  "status": 409,
+  "answer": "The Owner role cannot be changed.",
+  "note": "",
+  "auto": "DIFFERENT"
+ },
+ {
+  "row": "P3 E2",
+  "test": "POST a role with user.manage",
+  "who": "ana",
+  "expected": [
+   403
+  ],
+  "status": 403,
+  "answer": "You do not have permission to do this.",
+  "note": "",
+  "auto": "as expected"
+ },
+ {
+  "row": "P3 E2",
+  "test": "assign Administrator to Ben",
+  "who": "ana",
+  "expected": [
+   403
+  ],
+  "status": 403,
+  "answer": "You do not have permission to do this.",
+  "note": "",
+  "auto": "as expected"
+ },
+ {
+  "row": "P2 T2",
+  "test": "password change with an extra field",
+  "who": "ben",
+  "expected": [
+   422
+  ],
+  "status": 422,
+  "answer": "Unprocessable Content",
+  "note": "",
+  "auto": "as expected"
+ },
+ {
+  "row": "P2 T2",
+  "test": "offer with offered_by set to another coworker",
+  "who": "cara",
+  "expected": [
+   422
+  ],
+  "status": 422,
+  "answer": "Unprocessable Content",
+  "note": "",
+  "auto": "as expected"
+ },
+ {
+  "row": "P2 T8",
+  "test": "offer after the request went up",
+  "who": "cara",
+  "expected": [
+   404,
+   409
+  ],
+  "status": 409,
+  "answer": "This request already went to the managers, so offers are closed.",
+  "note": "409 closed (or 404 if Cara could not see it)",
+  "auto": "as expected"
+ },
+ {
+  "row": "setup",
+  "test": "Marcus gives Priya Administrator (waits for approval)",
+  "who": "marcus",
+  "expected": [
+   202
+  ],
+  "status": 202,
+  "answer": "pending",
+  "note": "",
+  "auto": "as expected"
+ },
+ {
+  "row": "EP cancel",
+  "test": "cancel Marcus's approval request",
+  "who": "ben",
+  "expected": [
+   403,
+   404
+  ],
+  "status": 404,
+  "answer": "Not found.",
+  "note": "",
+  "auto": "as expected"
+ },
+ {
+  "row": "EP cancel",
+  "test": "cancel Marcus's approval request",
+  "who": "sofia",
+  "expected": [
+   403
+  ],
+  "status": 404,
+  "answer": "Not found.",
+  "note": "",
+  "auto": "DIFFERENT"
+ },
+ {
+  "row": "EP cancel",
+  "test": "cancel it as its subject",
+  "who": "priya",
+  "expected": [
+   403,
+   404
+  ],
+  "status": 403,
+  "answer": "You do not have permission to do this.",
+  "note": "",
+  "auto": "as expected"
+ },
+ {
+  "row": "EP cancel",
+  "test": "cancel it as its reviewer",
+  "who": "olivia",
+  "expected": [
+   403
+  ],
+  "status": 403,
+  "answer": "You do not have permission to do this.",
+  "note": "",
+  "auto": "as expected"
+ },
+ {
+  "row": "EP approvals",
+  "test": "Ben reads Marcus's approval about Priya",
+  "who": "ben",
+  "expected": [
+   403,
+   404
+  ],
+  "status": 404,
+  "answer": "Not found.",
+  "note": "",
+  "auto": "as expected"
+ },
+ {
+  "row": "P3 Concurrency",
+  "test": "same role assignment twice at once",
+  "who": "marcus",
+  "expected": "judge: one 201, one 409; one row",
+  "status": 0,
+  "answer": "None",
+  "note": "answers [201, 409], rows 1",
+  "auto": "judge"
+ },
+ {
+  "row": "P3 Concurrency",
+  "test": "add the same owner twice at once",
+  "who": "olivia",
+  "expected": "judge: one added, one refused; owners 2",
+  "status": 0,
+  "answer": "None",
+  "note": "answers [(409, 'This person is already an owner.'), (200, '2 items')], owner rows 2",
+  "auto": "judge"
+ },
+ {
+  "row": "P3 R2",
+  "test": "end Felix over Cara; earlier entries and the chain",
+  "who": "marcus",
+  "expected": "judge: earlier unchanged, chain whole",
+  "status": 200,
+  "answer": "id,manager_id,employee_id,created_at,ended_at",
+  "note": "earlier entries unchanged: True; verify before ok,checked,last_seq,first_bad_seq,problem, after ok,checked,last_seq,first_bad_seq,problem",
+  "auto": "judge"
+ },
+ {
+  "row": "setup",
+  "test": "Cara offers to cover Ben's Feb 12 shift",
+  "who": "cara",
+  "expected": [
+   200,
+   201
+  ],
+  "status": 200,
+  "answer": "offered",
+  "note": "",
+  "auto": "as expected"
+ },
+ {
+  "row": "P2 T8",
+  "test": "offer on his own request",
+  "who": "ben",
+  "expected": [
+   409
+  ],
+  "status": 409,
+  "answer": "You cannot offer on your own request.",
+  "note": "",
+  "auto": "as expected"
+ },
+ {
+  "row": "P2 T8",
+  "test": "approve choosing an offer that no longer fits",
+  "who": "ana",
+  "expected": [
+   409
+  ],
+  "status": 409,
+  "answer": "The offer from Cara Lund for the shift on Fri Feb 12 at 09:00 can no longer be used: they now have another shift at that time. Choose anothe",
+  "note": "",
+  "auto": "as expected"
+ },
+ {
+  "row": "P2 T8",
+  "test": "Ben's shift after the refused approval",
+  "who": "-",
+  "expected": "judge: still Ben's, scheduled",
+  "status": 0,
+  "answer": "None",
+  "note": "employee is Ben: True, status scheduled",
+  "auto": "judge"
+ },
+ {
+  "row": "P3 E12",
+  "test": "Felix approves first, choosing Cara's cover",
+  "who": "felix",
+  "expected": [
+   200
+  ],
+  "status": 200,
+  "answer": "pending",
+  "note": "request status now pending",
+  "auto": "as expected"
+ },
+ {
+  "row": "P3 E12",
+  "test": "Ana approves second, choosing nothing (settles)",
+  "who": "ana",
+  "expected": [
+   200
+  ],
+  "status": 200,
+  "answer": "approved",
+  "note": "request status now approved",
+  "auto": "as expected"
+ },
+ {
+  "row": "P3 E12",
+  "test": "the shift after settling: only the settling choices apply",
+  "who": "-",
+  "expected": "judge: open, not Cara's",
+  "status": 0,
+  "answer": "None",
+  "note": "status open, assigned to Cara: False",
+  "auto": "judge"
+ },
+ {
+  "row": "P2 E5",
+  "test": "Ella's request waits for the owner (Olivia)",
+  "who": "olivia",
+  "expected": "judge: listed",
+  "status": 201,
+  "answer": "pending",
+  "note": "in Olivia's waiting list: True",
+  "auto": "judge"
+ },
+ {
+  "row": "P2 E5",
+  "test": "Ella approves her own request",
+  "who": "ella",
+  "expected": [
+   403,
+   404
+  ],
+  "status": 403,
+  "answer": "You do not have permission to do this.",
+  "note": "",
+  "auto": "as expected"
+ },
+ {
+  "row": "P1 S1",
+  "test": "redeem a setup link with a common password (11 chars)",
+  "who": "anon",
+  "expected": [
+   422
+  ],
+  "status": 422,
+  "answer": "Use at least 15 characters; a few words with spaces work well.",
+  "note": "",
+  "auto": "as expected"
+ },
+ {
+  "row": "P1 S1",
+  "test": "redeem a setup link with a common password (12 chars)",
+  "who": "anon",
+  "expected": [
+   422
+  ],
+  "status": 422,
+  "answer": "Use at least 15 characters; a few words with spaces work well.",
+  "note": "",
+  "auto": "as expected"
+ },
+ {
+  "row": "P1 S1",
+  "test": "redeem a setup link with a common password (13 chars)",
+  "who": "anon",
+  "expected": [
+   422
+  ],
+  "status": 422,
+  "answer": "Use at least 15 characters; a few words with spaces work well.",
+  "note": "",
+  "auto": "as expected"
+ },
+ {
+  "row": "P1 S5",
+  "test": "redeem an expired setup link",
+  "who": "anon",
+  "expected": [
+   400
+  ],
+  "status": 400,
+  "answer": "This link does not work. It may be used or expired; ask for a new one.",
+  "note": "",
+  "auto": "as expected"
+ },
+ {
+  "row": "P1 D6",
+  "test": "sign-up with a taken email",
+  "who": "anon",
+  "expected": [
+   409
+  ],
+  "status": 409,
+  "answer": "This email can't be used.",
+  "note": "",
+  "auto": "as expected"
+ },
+ {
+  "row": "XSS",
+  "test": "sign-up with attack text as the email",
+  "who": "anon",
+  "expected": [
+   422
+  ],
+  "status": 422,
+  "answer": "Unprocessable Content",
+  "note": "",
+  "auto": "as expected"
+ },
+ {
+  "row": "P1 D6",
+  "test": "nothing left by the refused sign-ups",
+  "who": "-",
+  "expected": "judge: counts equal",
+  "status": 0,
+  "answer": "None",
+  "note": "companies, users, departments, assignments before ['2', '26', '7', '39'] after ['2', '26', '7', '39']",
+  "auto": "judge"
+ },
+ {
+  "row": "XSS",
+  "test": "add a person with attack text as the email",
+  "who": "marcus",
+  "expected": [
+   422
+  ],
+  "status": 422,
+  "answer": "Unprocessable Content",
+  "note": "",
+  "auto": "as expected"
+ },
+ {
+  "row": "P1 T3",
+  "test": "versions of every ID seen in the answers",
+  "who": "-",
+  "expected": "judge: all version 7",
+  "status": 0,
+  "answer": "None",
+  "note": "{7: 78}",
+  "auto": "judge"
+ },
+ {
+  "row": "P1 S7",
+  "test": "18 sign-ins, 2 sign-ups, then a 21st request",
+  "who": "anon",
+  "expected": [
+   429
+  ],
+  "status": 401,
+  "answer": "Email or password is incorrect. After several failed attempts, sign-in is paused for a while.",
+  "note": "sequence [('in', 401), ('in', 401), ('in', 401), ('in', 401), ('in', 401), ('in', 401), ('in', 401), ('in', 401), ('in', 401), ('in', 401), ('in', 401), ('in', 401), ('in', 401), ('in', 401), ('in', 401), ('in', 401), ('in', 401), ('in', 401), ('up', 409), ('up', 409), ('in', 401)]",
+  "auto": "DIFFERENT"
+ }
+]

@@ -8,3 +8,7 @@ select = ["E", "F", "W", "I", "B", "UP", "S"]
 
 [tool.ruff.lint.per-file-ignores]
 "tests/*" = ["S101"]
+# One-off audit scripts kept as run, beside their results: they aim at a local copy only,
+# build SQL from IDs they read from that database (S608), open the fixed localhost
+# address (S310), call docker by name (S607), and keep long queries on one line (E501).
+"results/audit/*/scripts/*" = ["S608", "S310", "S607", "E501"]

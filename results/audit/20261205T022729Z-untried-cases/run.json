@@ -1,0 +1,10 @@
+{
+  "tool": "untried cases (scripts/gap_tests.py, scripts/xss_screens*.cjs, and the two retests)",
+  "target": "http://localhost:8080",
+  "started": "2026-12-05T02:24:00Z",
+  "finished": "2026-12-05T03:10:00Z",
+  "backend_commit": "f98eaa0 (the application code of d22e23f; only the demo seed script, its test, and two docs lines differ)",
+  "frontend_commit": "6021e17 (36e90f1 plus frontend #136, #137 and #138; the screens audit's own commit was 36e90f1)",
+  "data": "demo data seeded 2026-12-04, then changed by rehearsals and the demo walk-through",
+  "note": "Times are approximate (from the files' save times). results.json is the main script's first complete run; s7-retest.log, s1-blocklist.log and xss-screens-2.json are the follow-ups described in README.md."
+}

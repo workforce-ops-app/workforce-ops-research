@@ -1,0 +1,141 @@
+[
+ {
+  "who": "ana",
+  "label": "department week card",
+  "url": "/pages/schedule.html?department=01a24348-0a95-7a28-8911-a9776a84c295&week=2027-02-08",
+  "texts_shown": {
+   "<img src=x onerror=alert(1)>": true,
+   "\"><img src=x onerror=alert(2)> prep": false
+  },
+  "dialogs": [],
+  "page_errors": [],
+  "csp_violations": [],
+  "injected_elements": 0,
+  "note": "",
+  "screenshot": "screens/ana-department-week-card.png",
+  "pass": false
+ },
+ {
+  "who": "ana",
+  "label": "shift details pop-up",
+  "url": "/pages/schedule.html?department=01a24348-0a95-7a28-8911-a9776a84c295&week=2027-02-08",
+  "texts_shown": {
+   "<img src=x onerror=alert(1)>": true,
+   "\"><img src=x onerror=alert(2)> prep": false
+  },
+  "dialogs": [],
+  "page_errors": [],
+  "csp_violations": [],
+  "injected_elements": 0,
+  "note": "opened the shift",
+  "screenshot": "screens/ana-shift-details-pop-up.png",
+  "pass": false
+ },
+ {
+  "who": "ana",
+  "label": "review time off",
+  "url": "/pages/time-off-review.html",
+  "texts_shown": {
+   "<img src=x onerror=alert(1)>": true
+  },
+  "dialogs": [],
+  "page_errors": [],
+  "csp_violations": [],
+  "injected_elements": 0,
+  "note": "",
+  "screenshot": "screens/ana-review-time-off.png",
+  "pass": true
+ },
+ {
+  "who": "person",
+  "label": "my week",
+  "url": "/pages/my-shifts.html?week=2027-02-08",
+  "texts_shown": {
+   "<img src=x onerror=alert(1)>": true,
+   "\"><img src=x onerror=alert(2)> prep": false
+  },
+  "dialogs": [],
+  "page_errors": [],
+  "csp_violations": [],
+  "injected_elements": 0,
+  "note": "",
+  "screenshot": "screens/person-my-week.png",
+  "pass": false
+ },
+ {
+  "who": "olivia",
+  "label": "approvals",
+  "url": "/pages/admin-approvals.html",
+  "texts_shown": {
+   "<img src=x onerror=alert(1)>": true
+  },
+  "dialogs": [],
+  "page_errors": [],
+  "csp_violations": [],
+  "injected_elements": 0,
+  "note": "",
+  "screenshot": "screens/olivia-approvals.png",
+  "pass": true
+ },
+ {
+  "who": "marcus",
+  "label": "departments and teams",
+  "url": "/pages/admin-structure.html",
+  "texts_shown": {
+   "\"><svg onload=alert(1)> Audit dept": true
+  },
+  "dialogs": [],
+  "page_errors": [],
+  "csp_violations": [],
+  "injected_elements": 0,
+  "note": "",
+  "screenshot": "screens/marcus-departments-and-teams.png",
+  "pass": true
+ },
+ {
+  "who": "marcus",
+  "label": "calendar department picker",
+  "url": "/pages/schedule.html?department=01a2440a-dd4a-7d75-9791-53218dacbbc0&week=2027-02-08",
+  "texts_shown": {
+   "\"><svg onload=alert(1)> Audit dept": true
+  },
+  "dialogs": [],
+  "page_errors": [],
+  "csp_violations": [],
+  "injected_elements": 0,
+  "note": "",
+  "screenshot": "screens/marcus-calendar-department-picker.png",
+  "pass": true
+ },
+ {
+  "who": "marcus",
+  "label": "people list",
+  "url": "/pages/admin-people.html",
+  "texts_shown": {
+   "\"><svg onload=alert(1)> Audit dept": false,
+   "<img src=x onerror=alert(1)>": true
+  },
+  "dialogs": [],
+  "page_errors": [],
+  "csp_violations": [],
+  "injected_elements": 0,
+  "note": "",
+  "screenshot": "screens/marcus-people-list.png",
+  "pass": false
+ },
+ {
+  "who": "marcus",
+  "label": "give a role: which one",
+  "url": "/pages/admin-people.html",
+  "texts_shown": {
+   "\"><svg onload=alert(1)> Audit dept": true
+  },
+  "dialogs": [],
+  "page_errors": [],
+  "csp_violations": [],
+  "injected_elements": 0,
+  "note": "opened Give a role for Audit Dept Person",
+  "screenshot": "screens/marcus-give-a-role-which-one.png",
+  "pass": true
+ }
+]
