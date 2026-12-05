@@ -8,3 +8,9 @@ e495c7d9c66bbda180bd6e9ee6661afc04e17872:results/audit/20261205T022729Z-untried-
 e495c7d9c66bbda180bd6e9ee6661afc04e17872:results/audit/20261205T022729Z-untried-cases/scripts/gap_tests.py:generic-api-key:1023
 e495c7d9c66bbda180bd6e9ee6661afc04e17872:results/audit/20261205T022729Z-untried-cases/scripts/gap_tests.py:generic-api-key:1038
 e495c7d9c66bbda180bd6e9ee6661afc04e17872:results/audit/20261205T022729Z-untried-cases/scripts/gap_tests.py:generic-api-key:1116
+# The same four lines after PR #27 was squash merged into main (issue #32): the squash
+# commit has a new hash, so the e495c7d fingerprints above no longer match there.
+bfbc67e50de0a17939daecd65228f50912f67490:results/audit/20261205T022729Z-untried-cases/scripts/s7_retest.py:generic-api-key:48
+bfbc67e50de0a17939daecd65228f50912f67490:results/audit/20261205T022729Z-untried-cases/scripts/gap_tests.py:generic-api-key:1023
+bfbc67e50de0a17939daecd65228f50912f67490:results/audit/20261205T022729Z-untried-cases/scripts/gap_tests.py:generic-api-key:1038
+bfbc67e50de0a17939daecd65228f50912f67490:results/audit/20261205T022729Z-untried-cases/scripts/gap_tests.py:generic-api-key:1116
