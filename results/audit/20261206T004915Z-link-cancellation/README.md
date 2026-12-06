@@ -1,6 +1,6 @@
 # Link cancellation (findings F5 and F6)
 
-Reproduction of two findings reported from the inside runtime testing on 2026-12-03, whose evidence was not saved at the time. Both were confirmed on 2026-12-05 by reading the code at the audited backend commit `d22e23f` and by the automated reproduction in this folder. Every result: [final-audit-results.md](../final-audit-results.md).
+Reproduction of two findings reported from the inside runtime testing on 2026-12-03, whose original evidence was not committed to this repository. Both were confirmed on 2026-12-05 by reading the code at the audited backend commit `d22e23f` and by the automated reproduction in this folder. Every result: [final-audit-results.md](../final-audit-results.md).
 
 | File | What it is |
 |---|---|
