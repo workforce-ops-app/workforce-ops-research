@@ -15,12 +15,12 @@ Prior to implementation, a data-flow diagram was constructed to represent the ap
   zlabel/.style={font=\tiny\itshape, anchor=south west, inner sep=1pt}]
   \node[box] (user) {Browser\\(employee to owner)};
   \node[box, below=of user] (att) {Outside\\attacker};
-  \node[box, right=8mm of user, yshift=-5.5mm] (nginx) {nginx\\pages, headers};
+  \node[box, right=11mm of user, yshift=-5.5mm] (nginx) {nginx\\pages, headers};
   \node[box, right=of nginx] (api) {API\\sign-in, permissions,\\company filter, audit,\\detection};
   \node[box, below=of api] (db) {MySQL\\(limited grants)};
   \node[box, above=of api] (sec) {Secrets\\(signing key)};
   \node[box, left=of db] (ops) {Operator\\(migrations)};
-  \draw[->] (user) -- node[above, sloped, font=\tiny] {cookie, CSRF} (nginx);
+  \draw[->] (user) -- node[above, font=\tiny, align=center, inner sep=1pt] {cookie,\\CSRF} (nginx);
   \draw[->, dashed] (att) -- (nginx);
   \draw[->] (nginx) -- node[above, font=\tiny] {/api} (api);
   \draw[->] (api) -- node[right, font=\tiny] {bound queries} (db);
