@@ -1,0 +1,15 @@
+backend commit: 7a5c308a994acda4ba1973304c207ca8b5119298
+auth code diff vs audited d22e23f (app/auth, org/people.py, sessions, password_links): 0 lines
+run: 2026-12-06T00:49:15Z
+
+============================= test session starts =============================
+platform win32 -- Python 3.13.15, pytest-9.1.1, pluggy-1.6.0 -- <workspace>\workforce-ops-backend\.venv\Scripts\python.exe
+rootdir: <workspace>\workforce-ops-backend
+configfile: ..\workforce-ops-research\pyproject.toml
+plugins: anyio-4.16.0, platformdirs-4.12.2, cov-7.1.0
+collecting ... collected 2 items
+
+::test_sec001_old_link_works_after_deactivate_and_reactivate PASSED      [ 50%]
+::test_sec002_old_reset_link_works_after_own_password_change PASSED      [100%]
+
+============================== 2 passed in 4.47s ==============================

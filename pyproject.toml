@@ -12,3 +12,7 @@ select = ["E", "F", "W", "I", "B", "UP", "S"]
 # build SQL from IDs they read from that database (S608), open the fixed localhost
 # address (S310), call docker by name (S607), and keep long queries on one line (E501).
 "results/audit/*/scripts/*" = ["S608", "S310", "S607", "E501"]
+# Audit reproductions written as pytest files, run from the backend checkout with its own
+# fixtures: they assert (S101), name made-up test passwords (S105), and import pytest
+# fixtures that the test functions then take as arguments by the same name (F811).
+"results/audit/*/scripts/test_*.py" = ["S101", "S105", "F811"]
