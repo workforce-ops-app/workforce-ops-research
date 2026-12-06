@@ -12,6 +12,7 @@
 | `20261203T173702Z-sqlmap-invalid` | the first sqlmap run, broken by a script bug, kept as a record |
 | `20261203T201648Z-sqlmap-signin-skipped` | the second sqlmap run, which skipped sign-in, kept as a record |
 | `20261203-burp-internal` | the inside audit's Burp history (redacted) and the application's own logs exported for the audit window |
+| `20261206T004915Z-link-cancellation` | the reproduction of findings F5 and F6 (old links after a reactivation or a password change) |
 | `20261205T022729Z-untried-cases` | every case the checklists marked "Not tried", tested on 2026-12-05: scripts, answers, and screenshots |
 
 Each tool folder has a `run.json` with its times and the two commits audited (backend `d22e23f`, frontend `36e90f1`). The files are as the tools wrote them, apart from the redaction of secrets described in each folder's README.
